@@ -5,13 +5,14 @@ async function createAdmin() {
   const email = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD || "";
   const name = (process.env.ADMIN_NAME || "Quản trị viên").trim();
+  const passwordBytes = Buffer.byteLength(password, "utf8");
 
   if (!email || !password)
     throw new Error(
       "Hãy đặt ADMIN_EMAIL và ADMIN_PASSWORD trong môi trường terminal rồi chạy lại.",
     );
-  if (password.length < 12)
-    throw new Error("Mật khẩu quản trị phải có ít nhất 12 ký tự.");
+  if (passwordBytes < 12 || passwordBytes > 72)
+    throw new Error("Mật khẩu quản trị phải dài từ 12 đến 72 byte UTF-8.");
 
   const [existing] = await pool.query(
     "SELECT id FROM users WHERE email = ? LIMIT 1",

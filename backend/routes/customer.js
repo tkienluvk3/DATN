@@ -3,6 +3,9 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("../config/database");
+const { loadStylistCatalog, catalogPrompt, resolveSelection } = require("../utils/stylistCatalog");
+
+const { sharedMeasurements, findCreatorLooks } = require("../utils/stylistLooks");
 
 const router = express.Router();
 const guestChatAttempts = new Map();
@@ -284,25 +287,40 @@ router.get("/me", customerAuth, async (req, res) => {
 
 router.put("/profile", customerAuth, async (req, res) => {
   const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
-  const phone = typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
-  const height = req.body?.height_cm === "" || req.body?.height_cm == null
-    ? null
-    : Number(req.body.height_cm);
-  const weight = req.body?.weight_kg === "" || req.body?.weight_kg == null
-    ? null
-    : Number(req.body.weight_kg);
+  const phone =
+    typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
+  const height =
+    req.body?.height_cm === "" || req.body?.height_cm == null
+      ? null
+      : Number(req.body.height_cm);
+  const weight =
+    req.body?.weight_kg === "" || req.body?.weight_kg == null
+      ? null
+      : Number(req.body.weight_kg);
 
   if (!name || name.length > 150) {
     return res.status(400).json({ message: "Tên phải có từ 1 đến 150 ký tự." });
   }
   if (phone.length > 30) {
-    return res.status(400).json({ message: "Số điện thoại không được quá 30 ký tự." });
+    return res
+      .status(400)
+      .json({ message: "Số điện thoại không được quá 30 ký tự." });
   }
-  if (height !== null && (!Number.isFinite(height) || height < 80 || height > 250)) {
-    return res.status(400).json({ message: "Chiều cao phải từ 80 đến 250 cm hoặc để trống." });
+  if (
+    height !== null &&
+    (!Number.isFinite(height) || height < 80 || height > 250)
+  ) {
+    return res
+      .status(400)
+      .json({ message: "Chiều cao phải từ 80 đến 250 cm hoặc để trống." });
   }
-  if (weight !== null && (!Number.isFinite(weight) || weight < 20 || weight > 300)) {
-    return res.status(400).json({ message: "Cân nặng phải từ 20 đến 300 kg hoặc để trống." });
+  if (
+    weight !== null &&
+    (!Number.isFinite(weight) || weight < 20 || weight > 300)
+  ) {
+    return res
+      .status(400)
+      .json({ message: "Cân nặng phải từ 20 đến 300 kg hoặc để trống." });
   }
 
   let connection;
@@ -411,6 +429,53 @@ router.get("/stylist/conversations/:id", customerAuth, async (req, res) => {
   }
 });
 
+async function saveStylistTurn(userId, conversationId, message, reply, products, model) {
+  const connection = await pool.getConnection();
+  let activeConversationId = conversationId;
+  try {
+    await connection.beginTransaction();
+    if (activeConversationId === null) {
+      const [created] = await connection.query(
+        "INSERT INTO stylist_conversations (user_id, consent_at) VALUES (?, CURRENT_TIMESTAMP)",
+        [userId],
+      );
+      activeConversationId = created.insertId;
+    }
+    await connection.query(
+      "INSERT INTO stylist_messages (conversation_id, user_id, role, content) VALUES (?, ?, ?, ?), (?, ?, ?, ?)",
+      [
+        activeConversationId,
+        userId,
+        "user",
+        message,
+        activeConversationId,
+        userId,
+        "assistant",
+        reply,
+      ],
+    );
+    await connection.query(
+      "UPDATE stylist_conversations SET updated_at = CURRENT_TIMESTAMP, consent_at = COALESCE(consent_at, CURRENT_TIMESTAMP) WHERE id = ?",
+      [activeConversationId],
+    );
+    await connection.query(
+      "INSERT INTO recommendation_logs (user_id, request_context, recommended_product_ids, model_name) VALUES (?, NULL, ?, ?)",
+      [
+        userId,
+        JSON.stringify(products.map((product) => product.id)),
+        model,
+      ],
+    );
+    await connection.commit();
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+  return activeConversationId;
+}
+
 router.post("/stylist/chat", customerAuth, async (req, res) => {
   const message =
     typeof req.body?.message === "string" ? req.body.message.trim() : "";
@@ -478,39 +543,12 @@ router.post("/stylist/chat", customerAuth, async (req, res) => {
       previousMessages = rows.reverse();
     }
 
-    const [catalog] = await pool.query(`
-            SELECT p.slug AS id, p.name, p.description, p.base_price, p.sale_price,
-                c.name AS category, b.name AS brand,
-                (SELECT image_url FROM product_images
-                    WHERE product_id = p.id
-                    ORDER BY is_primary DESC, sort_order, id LIMIT 1) AS image
-            FROM products p
-            LEFT JOIN categories c ON c.id = p.category_id
-            LEFT JOIN brands b ON b.id = p.brand_id
-            WHERE p.status = 'active'
-            ORDER BY p.created_at DESC, p.id DESC
-            LIMIT 100
-        `);
-    const productList = catalog.map((product) => ({
-      id: product.id,
-      name: product.name,
-      description:
-        typeof product.description === "string"
-          ? product.description.slice(0, 600)
-          : "",
-      category: product.category || "Chưa phân loại",
-      price: Number(product.sale_price ?? product.base_price),
-      oldPrice: product.sale_price == null ? null : Number(product.base_price),
-      image: product.image,
-      tone: "sand",
-      style: "",
-      partner: product.brand || "MÂY",
-      affiliateUrl: null,
-    }));
     const preferences =
       req.body?.preferences && typeof req.body.preferences === "object"
         ? req.body.preferences
         : {};
+    const catalog = await loadStylistCatalog(pool, previousMessages, message, 60, preferences);
+    const measurements = sharedMeasurements(catalog.turn, preferences);
     const occasion =
       typeof preferences.occasion === "string"
         ? preferences.occasion.slice(0, 80)
@@ -520,8 +558,8 @@ router.post("/stylist/chat", customerAuth, async (req, res) => {
         ? preferences.style.slice(0, 80)
         : "";
     const budget = Number(preferences.budget);
-    const heightCm = Number(preferences.height_cm);
-    const weightKg = Number(preferences.weight_kg);
+    const heightCm = measurements.height_cm;
+    const weightKg = measurements.weight_kg;
     const preferenceContext = [
       occasion ? `Dịp mặc khách chọn: ${occasion}.` : "",
       style ? `Phong cách khách chọn: ${style}.` : "",
@@ -537,74 +575,81 @@ router.post("/stylist/chat", customerAuth, async (req, res) => {
     ]
       .filter(Boolean)
       .join(" ");
-    const systemPrompt = `${settings.system_prompt}\n\nBạn là Stylist AI của cửa hàng MÂY. Hãy tư vấn tiếng Việt, hỏi từng câu ngắn để biết dịp mặc, phong cách, ngân sách và nếu khách tự nguyện thì chiều cao/cân nặng. Không yêu cầu số đo cơ thể và luôn cho phép bỏ qua. Chỉ đề xuất sản phẩm trong danh mục JSON bên dưới; trường product_ids chỉ được gồm id có thật. Không có sản phẩm phù hợp thì trả mảng rỗng. Trả lời đúng JSON với cấu trúc {"reply":"lời nhắn ngắn","product_ids":["slug"]}.\n\nDanh mục đang bán:\n${JSON.stringify(productList)}`;
+    const creatorLookCatalog = await findCreatorLooks(pool, catalog, measurements);
+    const systemPrompt = `${settings.system_prompt}
+
+Bạn là Stylist AI của cửa hàng MÂY. Tư vấn bằng tiếng Việt. Chỉ hỏi thêm khi cần. Số đo cơ thể là tùy chọn.
+${catalogPrompt(catalog, 6)}
+
+Outfit creator đã duyệt là nguồn cảm hứng. Chỉ nhắc đến creator có trong danh sách này. Danh sách rỗng thì bỏ qua creator. Chỉ so sánh số đo khi khách tự nguyện chia sẻ trong lượt này. Không khẳng định chắc chắn vừa.
+Trả JSON {"reply":"lời tư vấn","product_ids":["slug"]}.
+Outfit creator: ${JSON.stringify(creatorLookCatalog)}`;
     const providerLabel = settings.provider === "gemini" ? "Gemini" : "OpenAI";
     const requestTimeoutMs = settings.provider === "gemini" ? 60000 : 30000;
     let aiResponse;
     try {
-    if (settings.provider === "gemini") {
-      aiResponse = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model)}:generateContent`,
-        {
+      if (settings.provider === "gemini") {
+        aiResponse = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model)}:generateContent`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey,
+            },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [
+                  {
+                    text: [systemPrompt, preferenceContext]
+                      .filter(Boolean)
+                      .join("\n\n"),
+                  },
+                ],
+              },
+              contents: [
+                ...catalog.turn.history.map((entry) => ({
+                  role: entry.role === "assistant" ? "model" : "user",
+                  parts: [{ text: entry.content }],
+                })),
+                { role: "user", parts: [{ text: message }] },
+              ],
+              generationConfig: {
+                responseMimeType: "application/json",
+                maxOutputTokens: 800,
+              },
+            }),
+            signal: AbortSignal.timeout(requestTimeoutMs),
+          },
+        );
+      } else {
+        aiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
           headers: {
+            Authorization: `Bearer ${apiKey}`,
             "Content-Type": "application/json",
-            "x-goog-api-key": apiKey,
           },
           body: JSON.stringify({
-            systemInstruction: {
-              parts: [
-                {
-                  text: [systemPrompt, preferenceContext]
-                    .filter(Boolean)
-                    .join("\n\n"),
-                },
-              ],
-            },
-            contents: [
-              ...previousMessages.map((entry) => ({
-                role: entry.role === "assistant" ? "model" : "user",
-                parts: [{ text: entry.content }],
-              })),
-              { role: "user", parts: [{ text: message }] },
+            model: settings.model,
+            messages: [
+              { role: "system", content: systemPrompt },
+              ...(preferenceContext
+                ? [{ role: "system", content: preferenceContext }]
+                : []),
+              ...catalog.turn.history,
+              { role: "user", content: message },
             ],
-            generationConfig: {
-              responseMimeType: "application/json",
-              maxOutputTokens: 600,
-            },
+            response_format: { type: "json_object" },
+            max_tokens: 800,
           }),
           signal: AbortSignal.timeout(requestTimeoutMs),
-        },
-      );
-    } else {
-      aiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: settings.model,
-          messages: [
-            { role: "system", content: systemPrompt },
-            ...(preferenceContext
-              ? [{ role: "system", content: preferenceContext }]
-              : []),
-            ...previousMessages,
-            { role: "user", content: message },
-          ],
-          response_format: { type: "json_object" },
-          max_tokens: 600,
-        }),
-        signal: AbortSignal.timeout(requestTimeoutMs),
-      });
-    }
+        });
+      }
     } catch (error) {
       if (error.name === "TimeoutError" || error.name === "AbortError") {
         console.error(`${providerLabel} Stylist request timed out.`);
         return res.status(504).json({
-          message:
-            `${providerLabel} phản hồi quá thời gian chờ ${requestTimeoutMs / 1000} giây. Vui lòng thử lại; nếu vẫn xảy ra, hãy kiểm tra kết nối backend và trạng thái dịch vụ ${providerLabel}.`,
+          message: `${providerLabel} phản hồi quá thời gian chờ ${requestTimeoutMs / 1000} giây. Vui lòng thử lại; nếu vẫn xảy ra, hãy kiểm tra kết nối backend và trạng thái dịch vụ ${providerLabel}.`,
         });
       }
       throw error;
@@ -665,65 +710,23 @@ router.post("/stylist/chat", customerAuth, async (req, res) => {
       });
     }
     if (
-      typeof answer.reply !== "string" ||
+      typeof answer?.reply !== "string" ||
       !Array.isArray(answer.product_ids)
     ) {
       return res
         .status(502)
         .json({ message: "Phản hồi Stylist AI không đúng định dạng." });
     }
-    const validIds = new Set(productList.map((product) => product.id));
-    const recommendedIds = [
-      ...new Set(
-        answer.product_ids.filter(
-          (id) => typeof id === "string" && validIds.has(id),
-        ),
-      ),
-    ];
-    const recommendedProducts = productList.filter((product) =>
-      recommendedIds.includes(product.id),
+    const { reply, products: recommendedProducts } = resolveSelection(answer, catalog, 6);
+    const activeConversationId = await saveStylistTurn(
+      req.customerId, conversationId, message, reply, recommendedProducts, settings.model,
     );
-
-    const connection = await pool.getConnection();
-    let activeConversationId = conversationId;
-    try {
-      await connection.beginTransaction();
-      if (activeConversationId === null) {
-        const [created] = await connection.query(
-          "INSERT INTO stylist_conversations (user_id, consent_at) VALUES (?, CURRENT_TIMESTAMP)",
-          [req.customerId],
-        );
-        activeConversationId = created.insertId;
-      }
-      await connection.query(
-        "INSERT INTO stylist_messages (conversation_id, user_id, role, content) VALUES (?, ?, ?, ?), (?, ?, ?, ?)",
-        [
-          activeConversationId,
-          req.customerId,
-          "user",
-          message,
-          activeConversationId,
-          req.customerId,
-          "assistant",
-          answer.reply,
-        ],
-      );
-      await connection.query(
-        "UPDATE stylist_conversations SET updated_at = CURRENT_TIMESTAMP, consent_at = COALESCE(consent_at, CURRENT_TIMESTAMP) WHERE id = ?",
-        [activeConversationId],
-      );
-      await connection.commit();
-    } catch (error) {
-      await connection.rollback();
-      throw error;
-    } finally {
-      connection.release();
-    }
-
     res.json({
       conversation_id: activeConversationId,
-      reply: answer.reply,
+      reply,
+      criteria: catalog.criteria,
       products: recommendedProducts,
+      creatorLooks: creatorLookCatalog,
     });
   } catch (error) {
     console.error("Lỗi Stylist AI khách hàng:", error.message);
@@ -731,23 +734,42 @@ router.post("/stylist/chat", customerAuth, async (req, res) => {
   }
 });
 
+async function logGuestSelection(products, model) {
+  await pool.query(
+    "INSERT INTO recommendation_logs (user_id, request_context, recommended_product_ids, model_name) VALUES (NULL, NULL, ?, ?)",
+    [
+      JSON.stringify(products.map((product) => product.id)),
+      model,
+    ],
+  );
+}
+
 router.post("/stylist/guest-chat", async (req, res) => {
-  const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
+  const message =
+    typeof req.body?.message === "string" ? req.body.message.trim() : "";
   if (!message || message.length > 500) {
-    return res.status(400).json({ message: "Tin nhắn phải có từ 1 đến 500 ký tự." });
+    return res
+      .status(400)
+      .json({ message: "Tin nhắn phải có từ 1 đến 500 ký tự." });
   }
   if (req.body?.consent !== true) {
-    return res.status(400).json({ message: "Vui lòng đồng ý gửi tin nhắn cho AI để được tư vấn." });
+    return res
+      .status(400)
+      .json({ message: "Vui lòng đồng ý gửi tin nhắn cho AI để được tư vấn." });
   }
   const history = Array.isArray(req.body?.history)
     ? req.body.history
-        .filter((entry) => (
-          entry &&
-          ["user", "assistant"].includes(entry.role) &&
-          typeof entry.content === "string"
-        ))
+        .filter(
+          (entry) =>
+            entry &&
+            ["user", "assistant"].includes(entry.role) &&
+            typeof entry.content === "string",
+        )
         .slice(-8)
-        .map((entry) => ({ role: entry.role, content: entry.content.slice(0, 500) }))
+        .map((entry) => ({
+          role: entry.role,
+          content: entry.content.slice(0, 500),
+        }))
     : [];
 
   const now = Date.now();
@@ -756,7 +778,10 @@ router.post("/stylist/guest-chat", async (req, res) => {
     (timestamp) => now - timestamp < 10 * 60 * 1000,
   );
   if (recentAttempts.length >= 8) {
-    return res.status(429).json({ message: "Bạn đã gửi nhiều tin nhắn trong thời gian ngắn. Vui lòng thử lại sau ít phút." });
+    return res.status(429).json({
+      message:
+        "Bạn đã gửi nhiều tin nhắn trong thời gian ngắn. Vui lòng thử lại sau ít phút.",
+    });
   }
   recentAttempts.push(now);
   guestChatAttempts.set(clientKey, recentAttempts);
@@ -773,40 +798,32 @@ router.post("/stylist/guest-chat", async (req, res) => {
       "SELECT provider, model, enabled, system_prompt FROM ai_recommendation_settings WHERE id = 1",
     );
     if (!settings || !settings.enabled) {
-      return res.status(503).json({ message: "Stylist AI hiện chưa được bật. Vui lòng thử lại sau." });
+      return res.status(503).json({
+        message: "Stylist AI hiện chưa được bật. Vui lòng thử lại sau.",
+      });
     }
     if (!["gemini", "openai"].includes(settings.provider)) {
-      return res.status(503).json({ message: "Nhà cung cấp AI chưa được hỗ trợ." });
+      return res
+        .status(503)
+        .json({ message: "Nhà cung cấp AI chưa được hỗ trợ." });
     }
-    const apiKeyName = settings.provider === "gemini" ? "GEMINI_API_KEY" : "OPENAI_API_KEY";
+    const apiKeyName =
+      settings.provider === "gemini" ? "GEMINI_API_KEY" : "OPENAI_API_KEY";
     const apiKey = process.env[apiKeyName];
     if (!apiKey) {
-      return res.status(503).json({ message: `Backend chưa cấu hình ${apiKeyName}.` });
+      return res
+        .status(503)
+        .json({ message: `Backend chưa cấu hình ${apiKeyName}.` });
     }
 
-    const [catalog] = await pool.query(`
-      SELECT p.slug AS id, p.name, p.description, p.base_price, p.sale_price,
-          c.name AS category, b.name AS brand,
-          (SELECT image_url FROM product_images
-              WHERE product_id = p.id
-              ORDER BY is_primary DESC, sort_order, id LIMIT 1) AS image
-      FROM products p
-      LEFT JOIN categories c ON c.id = p.category_id
-      LEFT JOIN brands b ON b.id = p.brand_id
-      WHERE p.status = 'active'
-      ORDER BY p.created_at DESC, p.id DESC
-      LIMIT 30
-    `);
-    const productList = catalog.map((product) => ({
-      id: product.id,
-      name: product.name,
-      description: typeof product.description === "string" ? product.description.slice(0, 300) : "",
-      category: product.category || "Chưa phân loại",
-      price: Number(product.sale_price ?? product.base_price),
-      image: product.image,
-      partner: product.brand || "MÂY",
-    }));
-    const systemPrompt = `${settings.system_prompt}\n\nBạn là trợ lý tư vấn nhanh của cửa hàng MÂY. Trả lời tiếng Việt ngắn gọn, chỉ tư vấn theo sản phẩm trong danh mục. Không bịa giá hoặc thông tin sản phẩm. Trả về đúng JSON {"reply":"lời tư vấn","product_ids":["slug"]}; product_ids chỉ chứa slug có thật và tối đa 3 sản phẩm.\n\nDanh mục:\n${JSON.stringify(productList)}`;
+    const catalog = await loadStylistCatalog(pool, history, message, 40);
+    const creatorLooks = await findCreatorLooks(pool, catalog, sharedMeasurements(catalog.turn));
+    const systemPrompt = `${settings.system_prompt}
+
+Bạn là trợ lý tư vấn nhanh của cửa hàng MÂY. Trả lời ngắn gọn bằng tiếng Việt.
+${catalogPrompt(catalog, 3)}
+Creator có outfit và số đo gần với thông tin khách chia sẻ: ${JSON.stringify(creatorLooks)}. Nếu danh sách rỗng, bỏ qua creator.
+Trả JSON {"reply":"lời tư vấn","product_ids":["slug"]}.`;
     const providerLabel = settings.provider === "gemini" ? "Gemini" : "OpenAI";
     const timeoutMs = 45000;
     let response;
@@ -816,17 +833,23 @@ router.post("/stylist/guest-chat", async (req, res) => {
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model)}:generateContent`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey,
+            },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemPrompt }] },
               contents: [
-                ...history.map((entry) => ({
+                ...catalog.turn.history.map((entry) => ({
                   role: entry.role === "assistant" ? "model" : "user",
                   parts: [{ text: entry.content }],
                 })),
                 { role: "user", parts: [{ text: message }] },
               ],
-              generationConfig: { responseMimeType: "application/json", maxOutputTokens: 400 },
+              generationConfig: {
+                responseMimeType: "application/json",
+                maxOutputTokens: 400,
+              },
             }),
             signal: AbortSignal.timeout(timeoutMs),
           },
@@ -834,12 +857,15 @@ router.post("/stylist/guest-chat", async (req, res) => {
       } else {
         response = await fetch("https://api.openai.com/v1/chat/completions", {
           method: "POST",
-          headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify({
             model: settings.model,
             messages: [
               { role: "system", content: systemPrompt },
-              ...history,
+              ...catalog.turn.history,
               { role: "user", content: message },
             ],
             response_format: { type: "json_object" },
@@ -850,7 +876,9 @@ router.post("/stylist/guest-chat", async (req, res) => {
       }
     } catch (error) {
       if (error.name === "TimeoutError" || error.name === "AbortError") {
-        return res.status(504).json({ message: `${providerLabel} phản hồi quá thời gian chờ. Vui lòng thử lại.` });
+        return res.status(504).json({
+          message: `${providerLabel} phản hồi quá thời gian chờ. Vui lòng thử lại.`,
+        });
       }
       throw error;
     }
@@ -858,39 +886,57 @@ router.post("/stylist/guest-chat", async (req, res) => {
     const result = await response.json().catch(() => null);
     if (!response.ok) {
       const error = result?.error || {};
-      console.error(`${providerLabel} guest Stylist request failed:`, response.status, error.status || error.code || "unknown");
+      console.error(
+        `${providerLabel} guest Stylist request failed:`,
+        response.status,
+        error.status || error.code || "unknown",
+      );
       return res.status(response.status === 429 ? 429 : 502).json({
-        message: response.status === 429
-          ? `${providerLabel} đang giới hạn yêu cầu. Vui lòng thử lại sau.`
-          : `${providerLabel} hiện không thể xử lý yêu cầu. Vui lòng thử lại sau.`,
+        message:
+          response.status === 429
+            ? `${providerLabel} đang giới hạn yêu cầu. Vui lòng thử lại sau.`
+            : `${providerLabel} hiện không thể xử lý yêu cầu. Vui lòng thử lại sau.`,
       });
     }
-    const content = settings.provider === "gemini"
-      ? result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("")
-      : result?.choices?.[0]?.message?.content;
+    const content =
+      settings.provider === "gemini"
+        ? result?.candidates?.[0]?.content?.parts
+            ?.map((part) => part.text || "")
+            .join("")
+        : result?.choices?.[0]?.message?.content;
     let answer;
     try {
       answer = JSON.parse(content);
     } catch {
       console.error(`${providerLabel} guest Stylist returned invalid JSON.`);
-      return res.status(502).json({ message: "Stylist AI trả về nội dung chưa đúng định dạng. Vui lòng thử lại." });
+      return res.status(502).json({
+        message:
+          "Stylist AI trả về nội dung chưa đúng định dạng. Vui lòng thử lại.",
+      });
     }
-    if (typeof answer.reply !== "string" || !Array.isArray(answer.product_ids)) {
-      return res.status(502).json({ message: "Stylist AI trả về nội dung chưa đúng định dạng. Vui lòng thử lại." });
+    if (
+      typeof answer?.reply !== "string" ||
+      !Array.isArray(answer.product_ids)
+    ) {
+      return res.status(502).json({
+        message:
+          "Stylist AI trả về nội dung chưa đúng định dạng. Vui lòng thử lại.",
+      });
     }
-    const recommendedIds = new Set(
-      answer.product_ids
-        .filter((id) => typeof id === "string" && productList.some((product) => product.id === id))
-        .slice(0, 3),
-    );
+    const { reply, products: recommendedProducts } = resolveSelection(answer, catalog, 3);
+    await logGuestSelection(recommendedProducts, settings.model);
     return res.json({
-      reply: answer.reply,
-      products: productList.filter((product) => recommendedIds.has(product.id)),
+      reply,
+      criteria: catalog.criteria,
+      products: recommendedProducts,
       saved: false,
+      creatorLooks,
     });
   } catch (error) {
     console.error("Lỗi Stylist nhanh khách:", error.message);
-    return res.status(500).json({ message: "Không thể xử lý tin nhắn lúc này." });
+    return res
+      .status(500)
+      .json({ message: "Không thể xử lý tin nhắn lúc này." });
   }
 });
 

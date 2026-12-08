@@ -1,0 +1,4051 @@
+{
+  "metric": "BERTScore",
+  "model_label": "GPT-4o-mini",
+  "candidate_file": "candidate_replies_gpt4o_mini.jsonl",
+  "bert_model": "xlm-roberta-large",
+  "language": "vi",
+  "samples_scored": 500,
+  "dataset_samples": 500,
+  "samples_missing": 0,
+  "sample_ids": [
+    "stylist-0001",
+    "stylist-0002",
+    "stylist-0003",
+    "stylist-0004",
+    "stylist-0005",
+    "stylist-0006",
+    "stylist-0007",
+    "stylist-0008",
+    "stylist-0009",
+    "stylist-0010",
+    "stylist-0011",
+    "stylist-0012",
+    "stylist-0013",
+    "stylist-0014",
+    "stylist-0015",
+    "stylist-0016",
+    "stylist-0017",
+    "stylist-0018",
+    "stylist-0019",
+    "stylist-0020",
+    "stylist-0021",
+    "stylist-0022",
+    "stylist-0023",
+    "stylist-0024",
+    "stylist-0025",
+    "stylist-0026",
+    "stylist-0027",
+    "stylist-0028",
+    "stylist-0029",
+    "stylist-0030",
+    "stylist-0031",
+    "stylist-0032",
+    "stylist-0033",
+    "stylist-0034",
+    "stylist-0035",
+    "stylist-0036",
+    "stylist-0037",
+    "stylist-0038",
+    "stylist-0039",
+    "stylist-0040",
+    "stylist-0041",
+    "stylist-0042",
+    "stylist-0043",
+    "stylist-0044",
+    "stylist-0045",
+    "stylist-0046",
+    "stylist-0047",
+    "stylist-0048",
+    "stylist-0049",
+    "stylist-0050",
+    "stylist-0051",
+    "stylist-0052",
+    "stylist-0053",
+    "stylist-0054",
+    "stylist-0055",
+    "stylist-0056",
+    "stylist-0057",
+    "stylist-0058",
+    "stylist-0059",
+    "stylist-0060",
+    "stylist-0061",
+    "stylist-0062",
+    "stylist-0063",
+    "stylist-0064",
+    "stylist-0065",
+    "stylist-0066",
+    "stylist-0067",
+    "stylist-0068",
+    "stylist-0069",
+    "stylist-0070",
+    "stylist-0071",
+    "stylist-0072",
+    "stylist-0073",
+    "stylist-0074",
+    "stylist-0075",
+    "stylist-0076",
+    "stylist-0077",
+    "stylist-0078",
+    "stylist-0079",
+    "stylist-0080",
+    "stylist-0081",
+    "stylist-0082",
+    "stylist-0083",
+    "stylist-0084",
+    "stylist-0085",
+    "stylist-0086",
+    "stylist-0087",
+    "stylist-0088",
+    "stylist-0089",
+    "stylist-0090",
+    "stylist-0091",
+    "stylist-0092",
+    "stylist-0093",
+    "stylist-0094",
+    "stylist-0095",
+    "stylist-0096",
+    "stylist-0097",
+    "stylist-0098",
+    "stylist-0099",
+    "stylist-0100",
+    "stylist-0101",
+    "stylist-0102",
+    "stylist-0103",
+    "stylist-0104",
+    "stylist-0105",
+    "stylist-0106",
+    "stylist-0107",
+    "stylist-0108",
+    "stylist-0109",
+    "stylist-0110",
+    "stylist-0111",
+    "stylist-0112",
+    "stylist-0113",
+    "stylist-0114",
+    "stylist-0115",
+    "stylist-0116",
+    "stylist-0117",
+    "stylist-0118",
+    "stylist-0119",
+    "stylist-0120",
+    "stylist-0121",
+    "stylist-0122",
+    "stylist-0123",
+    "stylist-0124",
+    "stylist-0125",
+    "stylist-0126",
+    "stylist-0127",
+    "stylist-0128",
+    "stylist-0129",
+    "stylist-0130",
+    "stylist-0131",
+    "stylist-0132",
+    "stylist-0133",
+    "stylist-0134",
+    "stylist-0135",
+    "stylist-0136",
+    "stylist-0137",
+    "stylist-0138",
+    "stylist-0139",
+    "stylist-0140",
+    "stylist-0141",
+    "stylist-0142",
+    "stylist-0143",
+    "stylist-0144",
+    "stylist-0145",
+    "stylist-0146",
+    "stylist-0147",
+    "stylist-0148",
+    "stylist-0149",
+    "stylist-0150",
+    "stylist-0151",
+    "stylist-0152",
+    "stylist-0153",
+    "stylist-0154",
+    "stylist-0155",
+    "stylist-0156",
+    "stylist-0157",
+    "stylist-0158",
+    "stylist-0159",
+    "stylist-0160",
+    "stylist-0161",
+    "stylist-0162",
+    "stylist-0163",
+    "stylist-0164",
+    "stylist-0165",
+    "stylist-0166",
+    "stylist-0167",
+    "stylist-0168",
+    "stylist-0169",
+    "stylist-0170",
+    "stylist-0171",
+    "stylist-0172",
+    "stylist-0173",
+    "stylist-0174",
+    "stylist-0175",
+    "stylist-0176",
+    "stylist-0177",
+    "stylist-0178",
+    "stylist-0179",
+    "stylist-0180",
+    "stylist-0181",
+    "stylist-0182",
+    "stylist-0183",
+    "stylist-0184",
+    "stylist-0185",
+    "stylist-0186",
+    "stylist-0187",
+    "stylist-0188",
+    "stylist-0189",
+    "stylist-0190",
+    "stylist-0191",
+    "stylist-0192",
+    "stylist-0193",
+    "stylist-0194",
+    "stylist-0195",
+    "stylist-0196",
+    "stylist-0197",
+    "stylist-0198",
+    "stylist-0199",
+    "stylist-0200",
+    "stylist-0201",
+    "stylist-0202",
+    "stylist-0203",
+    "stylist-0204",
+    "stylist-0205",
+    "stylist-0206",
+    "stylist-0207",
+    "stylist-0208",
+    "stylist-0209",
+    "stylist-0210",
+    "stylist-0211",
+    "stylist-0212",
+    "stylist-0213",
+    "stylist-0214",
+    "stylist-0215",
+    "stylist-0216",
+    "stylist-0217",
+    "stylist-0218",
+    "stylist-0219",
+    "stylist-0220",
+    "stylist-0221",
+    "stylist-0222",
+    "stylist-0223",
+    "stylist-0224",
+    "stylist-0225",
+    "stylist-0226",
+    "stylist-0227",
+    "stylist-0228",
+    "stylist-0229",
+    "stylist-0230",
+    "stylist-0231",
+    "stylist-0232",
+    "stylist-0233",
+    "stylist-0234",
+    "stylist-0235",
+    "stylist-0236",
+    "stylist-0237",
+    "stylist-0238",
+    "stylist-0239",
+    "stylist-0240",
+    "stylist-0241",
+    "stylist-0242",
+    "stylist-0243",
+    "stylist-0244",
+    "stylist-0245",
+    "stylist-0246",
+    "stylist-0247",
+    "stylist-0248",
+    "stylist-0249",
+    "stylist-0250",
+    "stylist-0251",
+    "stylist-0252",
+    "stylist-0253",
+    "stylist-0254",
+    "stylist-0255",
+    "stylist-0256",
+    "stylist-0257",
+    "stylist-0258",
+    "stylist-0259",
+    "stylist-0260",
+    "stylist-0261",
+    "stylist-0262",
+    "stylist-0263",
+    "stylist-0264",
+    "stylist-0265",
+    "stylist-0266",
+    "stylist-0267",
+    "stylist-0268",
+    "stylist-0269",
+    "stylist-0270",
+    "stylist-0271",
+    "stylist-0272",
+    "stylist-0273",
+    "stylist-0274",
+    "stylist-0275",
+    "stylist-0276",
+    "stylist-0277",
+    "stylist-0278",
+    "stylist-0279",
+    "stylist-0280",
+    "stylist-0281",
+    "stylist-0282",
+    "stylist-0283",
+    "stylist-0284",
+    "stylist-0285",
+    "stylist-0286",
+    "stylist-0287",
+    "stylist-0288",
+    "stylist-0289",
+    "stylist-0290",
+    "stylist-0291",
+    "stylist-0292",
+    "stylist-0293",
+    "stylist-0294",
+    "stylist-0295",
+    "stylist-0296",
+    "stylist-0297",
+    "stylist-0298",
+    "stylist-0299",
+    "stylist-0300",
+    "stylist-0301",
+    "stylist-0302",
+    "stylist-0303",
+    "stylist-0304",
+    "stylist-0305",
+    "stylist-0306",
+    "stylist-0307",
+    "stylist-0308",
+    "stylist-0309",
+    "stylist-0310",
+    "stylist-0311",
+    "stylist-0312",
+    "stylist-0313",
+    "stylist-0314",
+    "stylist-0315",
+    "stylist-0316",
+    "stylist-0317",
+    "stylist-0318",
+    "stylist-0319",
+    "stylist-0320",
+    "stylist-0321",
+    "stylist-0322",
+    "stylist-0323",
+    "stylist-0324",
+    "stylist-0325",
+    "stylist-0326",
+    "stylist-0327",
+    "stylist-0328",
+    "stylist-0329",
+    "stylist-0330",
+    "stylist-0331",
+    "stylist-0332",
+    "stylist-0333",
+    "stylist-0334",
+    "stylist-0335",
+    "stylist-0336",
+    "stylist-0337",
+    "stylist-0338",
+    "stylist-0339",
+    "stylist-0340",
+    "stylist-0341",
+    "stylist-0342",
+    "stylist-0343",
+    "stylist-0344",
+    "stylist-0345",
+    "stylist-0346",
+    "stylist-0347",
+    "stylist-0348",
+    "stylist-0349",
+    "stylist-0350",
+    "stylist-0351",
+    "stylist-0352",
+    "stylist-0353",
+    "stylist-0354",
+    "stylist-0355",
+    "stylist-0356",
+    "stylist-0357",
+    "stylist-0358",
+    "stylist-0359",
+    "stylist-0360",
+    "stylist-0361",
+    "stylist-0362",
+    "stylist-0363",
+    "stylist-0364",
+    "stylist-0365",
+    "stylist-0366",
+    "stylist-0367",
+    "stylist-0368",
+    "stylist-0369",
+    "stylist-0370",
+    "stylist-0371",
+    "stylist-0372",
+    "stylist-0373",
+    "stylist-0374",
+    "stylist-0375",
+    "stylist-0376",
+    "stylist-0377",
+    "stylist-0378",
+    "stylist-0379",
+    "stylist-0380",
+    "stylist-0381",
+    "stylist-0382",
+    "stylist-0383",
+    "stylist-0384",
+    "stylist-0385",
+    "stylist-0386",
+    "stylist-0387",
+    "stylist-0388",
+    "stylist-0389",
+    "stylist-0390",
+    "stylist-0391",
+    "stylist-0392",
+    "stylist-0393",
+    "stylist-0394",
+    "stylist-0395",
+    "stylist-0396",
+    "stylist-0397",
+    "stylist-0398",
+    "stylist-0399",
+    "stylist-0400",
+    "stylist-0401",
+    "stylist-0402",
+    "stylist-0403",
+    "stylist-0404",
+    "stylist-0405",
+    "stylist-0406",
+    "stylist-0407",
+    "stylist-0408",
+    "stylist-0409",
+    "stylist-0410",
+    "stylist-0411",
+    "stylist-0412",
+    "stylist-0413",
+    "stylist-0414",
+    "stylist-0415",
+    "stylist-0416",
+    "stylist-0417",
+    "stylist-0418",
+    "stylist-0419",
+    "stylist-0420",
+    "stylist-0421",
+    "stylist-0422",
+    "stylist-0423",
+    "stylist-0424",
+    "stylist-0425",
+    "stylist-0426",
+    "stylist-0427",
+    "stylist-0428",
+    "stylist-0429",
+    "stylist-0430",
+    "stylist-0431",
+    "stylist-0432",
+    "stylist-0433",
+    "stylist-0434",
+    "stylist-0435",
+    "stylist-0436",
+    "stylist-0437",
+    "stylist-0438",
+    "stylist-0439",
+    "stylist-0440",
+    "stylist-0441",
+    "stylist-0442",
+    "stylist-0443",
+    "stylist-0444",
+    "stylist-0445",
+    "stylist-0446",
+    "stylist-0447",
+    "stylist-0448",
+    "stylist-0449",
+    "stylist-0450",
+    "stylist-0451",
+    "stylist-0452",
+    "stylist-0453",
+    "stylist-0454",
+    "stylist-0455",
+    "stylist-0456",
+    "stylist-0457",
+    "stylist-0458",
+    "stylist-0459",
+    "stylist-0460",
+    "stylist-0461",
+    "stylist-0462",
+    "stylist-0463",
+    "stylist-0464",
+    "stylist-0465",
+    "stylist-0466",
+    "stylist-0467",
+    "stylist-0468",
+    "stylist-0469",
+    "stylist-0470",
+    "stylist-0471",
+    "stylist-0472",
+    "stylist-0473",
+    "stylist-0474",
+    "stylist-0475",
+    "stylist-0476",
+    "stylist-0477",
+    "stylist-0478",
+    "stylist-0479",
+    "stylist-0480",
+    "stylist-0481",
+    "stylist-0482",
+    "stylist-0483",
+    "stylist-0484",
+    "stylist-0485",
+    "stylist-0486",
+    "stylist-0487",
+    "stylist-0488",
+    "stylist-0489",
+    "stylist-0490",
+    "stylist-0491",
+    "stylist-0492",
+    "stylist-0493",
+    "stylist-0494",
+    "stylist-0495",
+    "stylist-0496",
+    "stylist-0497",
+    "stylist-0498",
+    "stylist-0499",
+    "stylist-0500"
+  ],
+  "overall": {
+    "precision": 0.90124,
+    "recall": 0.874269,
+    "f1": 0.887419
+  },
+  "by_scenario": {
+    "budget": {
+      "count": 100,
+      "precision": 0.906028,
+      "recall": 0.874562,
+      "f1": 0.889897
+    },
+    "clarification": {
+      "count": 100,
+      "precision": 0.899173,
+      "recall": 0.876846,
+      "f1": 0.88775
+    },
+    "clothing_constraint": {
+      "count": 100,
+      "precision": 0.893709,
+      "recall": 0.87744,
+      "f1": 0.885362
+    },
+    "occasion_style": {
+      "count": 100,
+      "precision": 0.899452,
+      "recall": 0.875339,
+      "f1": 0.887142
+    },
+    "voluntary_measurements": {
+      "count": 100,
+      "precision": 0.907841,
+      "recall": 0.867156,
+      "f1": 0.886943
+    }
+  },
+  "per_sample": [
+    {
+      "id": "stylist-0001",
+      "scenario": "occasion_style",
+      "precision": 0.901342,
+      "recall": 0.861554,
+      "f1": 0.880999
+    },
+    {
+      "id": "stylist-0002",
+      "scenario": "occasion_style",
+      "precision": 0.908578,
+      "recall": 0.893579,
+      "f1": 0.901016
+    },
+    {
+      "id": "stylist-0003",
+      "scenario": "occasion_style",
+      "precision": 0.866968,
+      "recall": 0.858464,
+      "f1": 0.862695
+    },
+    {
+      "id": "stylist-0004",
+      "scenario": "occasion_style",
+      "precision": 0.912082,
+      "recall": 0.889817,
+      "f1": 0.900812
+    },
+    {
+      "id": "stylist-0005",
+      "scenario": "occasion_style",
+      "precision": 0.944315,
+      "recall": 0.88017,
+      "f1": 0.911115
+    },
+    {
+      "id": "stylist-0006",
+      "scenario": "occasion_style",
+      "precision": 0.902894,
+      "recall": 0.881935,
+      "f1": 0.892291
+    },
+    {
+      "id": "stylist-0007",
+      "scenario": "occasion_style",
+      "precision": 0.909647,
+      "recall": 0.87011,
+      "f1": 0.889439
+    },
+    {
+      "id": "stylist-0008",
+      "scenario": "occasion_style",
+      "precision": 0.904178,
+      "recall": 0.870135,
+      "f1": 0.88683
+    },
+    {
+      "id": "stylist-0009",
+      "scenario": "occasion_style",
+      "precision": 0.914176,
+      "recall": 0.883427,
+      "f1": 0.898539
+    },
+    {
+      "id": "stylist-0010",
+      "scenario": "occasion_style",
+      "precision": 0.860536,
+      "recall": 0.845417,
+      "f1": 0.852909
+    },
+    {
+      "id": "stylist-0011",
+      "scenario": "occasion_style",
+      "precision": 0.92452,
+      "recall": 0.87612,
+      "f1": 0.89967
+    },
+    {
+      "id": "stylist-0012",
+      "scenario": "occasion_style",
+      "precision": 0.918171,
+      "recall": 0.892938,
+      "f1": 0.905379
+    },
+    {
+      "id": "stylist-0013",
+      "scenario": "occasion_style",
+      "precision": 0.908264,
+      "recall": 0.897697,
+      "f1": 0.90295
+    },
+    {
+      "id": "stylist-0014",
+      "scenario": "occasion_style",
+      "precision": 0.892542,
+      "recall": 0.855029,
+      "f1": 0.873383
+    },
+    {
+      "id": "stylist-0015",
+      "scenario": "occasion_style",
+      "precision": 0.946429,
+      "recall": 0.878421,
+      "f1": 0.911158
+    },
+    {
+      "id": "stylist-0016",
+      "scenario": "occasion_style",
+      "precision": 0.856135,
+      "recall": 0.851886,
+      "f1": 0.854005
+    },
+    {
+      "id": "stylist-0017",
+      "scenario": "occasion_style",
+      "precision": 0.887266,
+      "recall": 0.849994,
+      "f1": 0.86823
+    },
+    {
+      "id": "stylist-0018",
+      "scenario": "occasion_style",
+      "precision": 0.890324,
+      "recall": 0.883774,
+      "f1": 0.887037
+    },
+    {
+      "id": "stylist-0019",
+      "scenario": "occasion_style",
+      "precision": 0.937433,
+      "recall": 0.888202,
+      "f1": 0.912153
+    },
+    {
+      "id": "stylist-0020",
+      "scenario": "occasion_style",
+      "precision": 0.915867,
+      "recall": 0.874545,
+      "f1": 0.894729
+    },
+    {
+      "id": "stylist-0021",
+      "scenario": "occasion_style",
+      "precision": 0.881997,
+      "recall": 0.864564,
+      "f1": 0.873194
+    },
+    {
+      "id": "stylist-0022",
+      "scenario": "occasion_style",
+      "precision": 0.910325,
+      "recall": 0.85969,
+      "f1": 0.884283
+    },
+    {
+      "id": "stylist-0023",
+      "scenario": "occasion_style",
+      "precision": 0.859731,
+      "recall": 0.854996,
+      "f1": 0.857357
+    },
+    {
+      "id": "stylist-0024",
+      "scenario": "occasion_style",
+      "precision": 0.934632,
+      "recall": 0.890135,
+      "f1": 0.911841
+    },
+    {
+      "id": "stylist-0025",
+      "scenario": "occasion_style",
+      "precision": 0.928046,
+      "recall": 0.886208,
+      "f1": 0.906645
+    },
+    {
+      "id": "stylist-0026",
+      "scenario": "occasion_style",
+      "precision": 0.92195,
+      "recall": 0.8807,
+      "f1": 0.900853
+    },
+    {
+      "id": "stylist-0027",
+      "scenario": "occasion_style",
+      "precision": 0.927907,
+      "recall": 0.892087,
+      "f1": 0.909644
+    },
+    {
+      "id": "stylist-0028",
+      "scenario": "occasion_style",
+      "precision": 0.912676,
+      "recall": 0.89163,
+      "f1": 0.90203
+    },
+    {
+      "id": "stylist-0029",
+      "scenario": "occasion_style",
+      "precision": 0.915908,
+      "recall": 0.885763,
+      "f1": 0.900584
+    },
+    {
+      "id": "stylist-0030",
+      "scenario": "occasion_style",
+      "precision": 0.916152,
+      "recall": 0.887634,
+      "f1": 0.901668
+    },
+    {
+      "id": "stylist-0031",
+      "scenario": "occasion_style",
+      "precision": 0.877521,
+      "recall": 0.867792,
+      "f1": 0.872629
+    },
+    {
+      "id": "stylist-0032",
+      "scenario": "occasion_style",
+      "precision": 0.900733,
+      "recall": 0.896687,
+      "f1": 0.898705
+    },
+    {
+      "id": "stylist-0033",
+      "scenario": "occasion_style",
+      "precision": 0.883144,
+      "recall": 0.894355,
+      "f1": 0.888714
+    },
+    {
+      "id": "stylist-0034",
+      "scenario": "occasion_style",
+      "precision": 0.899942,
+      "recall": 0.893023,
+      "f1": 0.896469
+    },
+    {
+      "id": "stylist-0035",
+      "scenario": "occasion_style",
+      "precision": 0.903184,
+      "recall": 0.877107,
+      "f1": 0.889955
+    },
+    {
+      "id": "stylist-0036",
+      "scenario": "occasion_style",
+      "precision": 0.865951,
+      "recall": 0.85606,
+      "f1": 0.860977
+    },
+    {
+      "id": "stylist-0037",
+      "scenario": "occasion_style",
+      "precision": 0.91635,
+      "recall": 0.889238,
+      "f1": 0.90259
+    },
+    {
+      "id": "stylist-0038",
+      "scenario": "occasion_style",
+      "precision": 0.875259,
+      "recall": 0.871888,
+      "f1": 0.87357
+    },
+    {
+      "id": "stylist-0039",
+      "scenario": "occasion_style",
+      "precision": 0.902046,
+      "recall": 0.890812,
+      "f1": 0.896394
+    },
+    {
+      "id": "stylist-0040",
+      "scenario": "occasion_style",
+      "precision": 0.915866,
+      "recall": 0.869894,
+      "f1": 0.892288
+    },
+    {
+      "id": "stylist-0041",
+      "scenario": "occasion_style",
+      "precision": 0.899009,
+      "recall": 0.864837,
+      "f1": 0.881592
+    },
+    {
+      "id": "stylist-0042",
+      "scenario": "occasion_style",
+      "precision": 0.915514,
+      "recall": 0.882364,
+      "f1": 0.898634
+    },
+    {
+      "id": "stylist-0043",
+      "scenario": "occasion_style",
+      "precision": 0.915735,
+      "recall": 0.884443,
+      "f1": 0.899817
+    },
+    {
+      "id": "stylist-0044",
+      "scenario": "occasion_style",
+      "precision": 0.9106,
+      "recall": 0.881775,
+      "f1": 0.895956
+    },
+    {
+      "id": "stylist-0045",
+      "scenario": "occasion_style",
+      "precision": 0.865508,
+      "recall": 0.872602,
+      "f1": 0.869041
+    },
+    {
+      "id": "stylist-0046",
+      "scenario": "occasion_style",
+      "precision": 0.907622,
+      "recall": 0.884273,
+      "f1": 0.895795
+    },
+    {
+      "id": "stylist-0047",
+      "scenario": "occasion_style",
+      "precision": 0.905327,
+      "recall": 0.876213,
+      "f1": 0.890532
+    },
+    {
+      "id": "stylist-0048",
+      "scenario": "occasion_style",
+      "precision": 0.903897,
+      "recall": 0.885708,
+      "f1": 0.89471
+    },
+    {
+      "id": "stylist-0049",
+      "scenario": "occasion_style",
+      "precision": 0.869368,
+      "recall": 0.856343,
+      "f1": 0.862806
+    },
+    {
+      "id": "stylist-0050",
+      "scenario": "occasion_style",
+      "precision": 0.900528,
+      "recall": 0.864318,
+      "f1": 0.882052
+    },
+    {
+      "id": "stylist-0051",
+      "scenario": "occasion_style",
+      "precision": 0.919586,
+      "recall": 0.876841,
+      "f1": 0.897705
+    },
+    {
+      "id": "stylist-0052",
+      "scenario": "occasion_style",
+      "precision": 0.851214,
+      "recall": 0.84855,
+      "f1": 0.84988
+    },
+    {
+      "id": "stylist-0053",
+      "scenario": "occasion_style",
+      "precision": 0.905611,
+      "recall": 0.875576,
+      "f1": 0.89034
+    },
+    {
+      "id": "stylist-0054",
+      "scenario": "occasion_style",
+      "precision": 0.843124,
+      "recall": 0.84182,
+      "f1": 0.842472
+    },
+    {
+      "id": "stylist-0055",
+      "scenario": "occasion_style",
+      "precision": 0.868981,
+      "recall": 0.879309,
+      "f1": 0.874114
+    },
+    {
+      "id": "stylist-0056",
+      "scenario": "occasion_style",
+      "precision": 0.879163,
+      "recall": 0.876603,
+      "f1": 0.877881
+    },
+    {
+      "id": "stylist-0057",
+      "scenario": "occasion_style",
+      "precision": 0.881073,
+      "recall": 0.885631,
+      "f1": 0.883346
+    },
+    {
+      "id": "stylist-0058",
+      "scenario": "occasion_style",
+      "precision": 0.917696,
+      "recall": 0.884052,
+      "f1": 0.90056
+    },
+    {
+      "id": "stylist-0059",
+      "scenario": "occasion_style",
+      "precision": 0.956675,
+      "recall": 0.878003,
+      "f1": 0.915652
+    },
+    {
+      "id": "stylist-0060",
+      "scenario": "occasion_style",
+      "precision": 0.90283,
+      "recall": 0.861649,
+      "f1": 0.881759
+    },
+    {
+      "id": "stylist-0061",
+      "scenario": "occasion_style",
+      "precision": 0.955084,
+      "recall": 0.87782,
+      "f1": 0.914824
+    },
+    {
+      "id": "stylist-0062",
+      "scenario": "occasion_style",
+      "precision": 0.901126,
+      "recall": 0.889583,
+      "f1": 0.895317
+    },
+    {
+      "id": "stylist-0063",
+      "scenario": "occasion_style",
+      "precision": 0.890378,
+      "recall": 0.874948,
+      "f1": 0.882596
+    },
+    {
+      "id": "stylist-0064",
+      "scenario": "occasion_style",
+      "precision": 0.854875,
+      "recall": 0.853541,
+      "f1": 0.854208
+    },
+    {
+      "id": "stylist-0065",
+      "scenario": "occasion_style",
+      "precision": 0.885588,
+      "recall": 0.860201,
+      "f1": 0.87271
+    },
+    {
+      "id": "stylist-0066",
+      "scenario": "occasion_style",
+      "precision": 0.918083,
+      "recall": 0.876096,
+      "f1": 0.896598
+    },
+    {
+      "id": "stylist-0067",
+      "scenario": "occasion_style",
+      "precision": 0.900643,
+      "recall": 0.884289,
+      "f1": 0.892391
+    },
+    {
+      "id": "stylist-0068",
+      "scenario": "occasion_style",
+      "precision": 0.919949,
+      "recall": 0.889964,
+      "f1": 0.904708
+    },
+    {
+      "id": "stylist-0069",
+      "scenario": "occasion_style",
+      "precision": 0.891044,
+      "recall": 0.878523,
+      "f1": 0.884739
+    },
+    {
+      "id": "stylist-0070",
+      "scenario": "occasion_style",
+      "precision": 0.922111,
+      "recall": 0.896484,
+      "f1": 0.909117
+    },
+    {
+      "id": "stylist-0071",
+      "scenario": "occasion_style",
+      "precision": 0.873981,
+      "recall": 0.85592,
+      "f1": 0.864856
+    },
+    {
+      "id": "stylist-0072",
+      "scenario": "occasion_style",
+      "precision": 0.909246,
+      "recall": 0.880764,
+      "f1": 0.894778
+    },
+    {
+      "id": "stylist-0073",
+      "scenario": "occasion_style",
+      "precision": 0.867565,
+      "recall": 0.853486,
+      "f1": 0.860468
+    },
+    {
+      "id": "stylist-0074",
+      "scenario": "occasion_style",
+      "precision": 0.863826,
+      "recall": 0.850077,
+      "f1": 0.856897
+    },
+    {
+      "id": "stylist-0075",
+      "scenario": "occasion_style",
+      "precision": 0.871535,
+      "recall": 0.877015,
+      "f1": 0.874267
+    },
+    {
+      "id": "stylist-0076",
+      "scenario": "occasion_style",
+      "precision": 0.909605,
+      "recall": 0.885689,
+      "f1": 0.897487
+    },
+    {
+      "id": "stylist-0077",
+      "scenario": "occasion_style",
+      "precision": 0.911811,
+      "recall": 0.876656,
+      "f1": 0.893888
+    },
+    {
+      "id": "stylist-0078",
+      "scenario": "occasion_style",
+      "precision": 0.869337,
+      "recall": 0.871531,
+      "f1": 0.870432
+    },
+    {
+      "id": "stylist-0079",
+      "scenario": "occasion_style",
+      "precision": 0.903021,
+      "recall": 0.895879,
+      "f1": 0.899436
+    },
+    {
+      "id": "stylist-0080",
+      "scenario": "occasion_style",
+      "precision": 0.891884,
+      "recall": 0.856205,
+      "f1": 0.87368
+    },
+    {
+      "id": "stylist-0081",
+      "scenario": "occasion_style",
+      "precision": 0.855699,
+      "recall": 0.839571,
+      "f1": 0.847558
+    },
+    {
+      "id": "stylist-0082",
+      "scenario": "occasion_style",
+      "precision": 0.89727,
+      "recall": 0.871912,
+      "f1": 0.884409
+    },
+    {
+      "id": "stylist-0083",
+      "scenario": "occasion_style",
+      "precision": 0.932137,
+      "recall": 0.89205,
+      "f1": 0.911653
+    },
+    {
+      "id": "stylist-0084",
+      "scenario": "occasion_style",
+      "precision": 0.902773,
+      "recall": 0.879764,
+      "f1": 0.89112
+    },
+    {
+      "id": "stylist-0085",
+      "scenario": "occasion_style",
+      "precision": 0.941543,
+      "recall": 0.879324,
+      "f1": 0.909371
+    },
+    {
+      "id": "stylist-0086",
+      "scenario": "occasion_style",
+      "precision": 0.918915,
+      "recall": 0.886204,
+      "f1": 0.902263
+    },
+    {
+      "id": "stylist-0087",
+      "scenario": "occasion_style",
+      "precision": 0.884453,
+      "recall": 0.878988,
+      "f1": 0.881712
+    },
+    {
+      "id": "stylist-0088",
+      "scenario": "occasion_style",
+      "precision": 0.892656,
+      "recall": 0.89086,
+      "f1": 0.891757
+    },
+    {
+      "id": "stylist-0089",
+      "scenario": "occasion_style",
+      "precision": 0.90003,
+      "recall": 0.877011,
+      "f1": 0.888372
+    },
+    {
+      "id": "stylist-0090",
+      "scenario": "occasion_style",
+      "precision": 0.865705,
+      "recall": 0.849366,
+      "f1": 0.857458
+    },
+    {
+      "id": "stylist-0091",
+      "scenario": "occasion_style",
+      "precision": 0.912741,
+      "recall": 0.865382,
+      "f1": 0.888431
+    },
+    {
+      "id": "stylist-0092",
+      "scenario": "occasion_style",
+      "precision": 0.90086,
+      "recall": 0.876745,
+      "f1": 0.888639
+    },
+    {
+      "id": "stylist-0093",
+      "scenario": "occasion_style",
+      "precision": 0.884327,
+      "recall": 0.880898,
+      "f1": 0.882609
+    },
+    {
+      "id": "stylist-0094",
+      "scenario": "occasion_style",
+      "precision": 0.885072,
+      "recall": 0.881507,
+      "f1": 0.883286
+    },
+    {
+      "id": "stylist-0095",
+      "scenario": "occasion_style",
+      "precision": 0.906886,
+      "recall": 0.875003,
+      "f1": 0.890659
+    },
+    {
+      "id": "stylist-0096",
+      "scenario": "occasion_style",
+      "precision": 0.893961,
+      "recall": 0.886921,
+      "f1": 0.890427
+    },
+    {
+      "id": "stylist-0097",
+      "scenario": "occasion_style",
+      "precision": 0.909797,
+      "recall": 0.885872,
+      "f1": 0.897675
+    },
+    {
+      "id": "stylist-0098",
+      "scenario": "occasion_style",
+      "precision": 0.922823,
+      "recall": 0.892214,
+      "f1": 0.907261
+    },
+    {
+      "id": "stylist-0099",
+      "scenario": "occasion_style",
+      "precision": 0.85439,
+      "recall": 0.842472,
+      "f1": 0.848389
+    },
+    {
+      "id": "stylist-0100",
+      "scenario": "occasion_style",
+      "precision": 0.902371,
+      "recall": 0.87282,
+      "f1": 0.887349
+    },
+    {
+      "id": "stylist-0101",
+      "scenario": "budget",
+      "precision": 0.948675,
+      "recall": 0.89891,
+      "f1": 0.923122
+    },
+    {
+      "id": "stylist-0102",
+      "scenario": "budget",
+      "precision": 0.932154,
+      "recall": 0.86818,
+      "f1": 0.89903
+    },
+    {
+      "id": "stylist-0103",
+      "scenario": "budget",
+      "precision": 0.951009,
+      "recall": 0.861083,
+      "f1": 0.903815
+    },
+    {
+      "id": "stylist-0104",
+      "scenario": "budget",
+      "precision": 0.906782,
+      "recall": 0.85798,
+      "f1": 0.881706
+    },
+    {
+      "id": "stylist-0105",
+      "scenario": "budget",
+      "precision": 0.877834,
+      "recall": 0.852396,
+      "f1": 0.864928
+    },
+    {
+      "id": "stylist-0106",
+      "scenario": "budget",
+      "precision": 0.918634,
+      "recall": 0.866374,
+      "f1": 0.891739
+    },
+    {
+      "id": "stylist-0107",
+      "scenario": "budget",
+      "precision": 0.910848,
+      "recall": 0.869548,
+      "f1": 0.889719
+    },
+    {
+      "id": "stylist-0108",
+      "scenario": "budget",
+      "precision": 0.891083,
+      "recall": 0.864915,
+      "f1": 0.877804
+    },
+    {
+      "id": "stylist-0109",
+      "scenario": "budget",
+      "precision": 0.900247,
+      "recall": 0.858627,
+      "f1": 0.878944
+    },
+    {
+      "id": "stylist-0110",
+      "scenario": "budget",
+      "precision": 0.898583,
+      "recall": 0.900155,
+      "f1": 0.899369
+    },
+    {
+      "id": "stylist-0111",
+      "scenario": "budget",
+      "precision": 0.89542,
+      "recall": 0.8767,
+      "f1": 0.885961
+    },
+    {
+      "id": "stylist-0112",
+      "scenario": "budget",
+      "precision": 0.87564,
+      "recall": 0.887932,
+      "f1": 0.881743
+    },
+    {
+      "id": "stylist-0113",
+      "scenario": "budget",
+      "precision": 0.899488,
+      "recall": 0.881685,
+      "f1": 0.890498
+    },
+    {
+      "id": "stylist-0114",
+      "scenario": "budget",
+      "precision": 0.923981,
+      "recall": 0.863427,
+      "f1": 0.892678
+    },
+    {
+      "id": "stylist-0115",
+      "scenario": "budget",
+      "precision": 0.904901,
+      "recall": 0.866697,
+      "f1": 0.885387
+    },
+    {
+      "id": "stylist-0116",
+      "scenario": "budget",
+      "precision": 0.93107,
+      "recall": 0.853417,
+      "f1": 0.890554
+    },
+    {
+      "id": "stylist-0117",
+      "scenario": "budget",
+      "precision": 0.912273,
+      "recall": 0.860422,
+      "f1": 0.885589
+    },
+    {
+      "id": "stylist-0118",
+      "scenario": "budget",
+      "precision": 0.878954,
+      "recall": 0.87706,
+      "f1": 0.878006
+    },
+    {
+      "id": "stylist-0119",
+      "scenario": "budget",
+      "precision": 0.904288,
+      "recall": 0.860111,
+      "f1": 0.881646
+    },
+    {
+      "id": "stylist-0120",
+      "scenario": "budget",
+      "precision": 0.919196,
+      "recall": 0.911041,
+      "f1": 0.9151
+    },
+    {
+      "id": "stylist-0121",
+      "scenario": "budget",
+      "precision": 0.892628,
+      "recall": 0.887914,
+      "f1": 0.890265
+    },
+    {
+      "id": "stylist-0122",
+      "scenario": "budget",
+      "precision": 0.866721,
+      "recall": 0.864547,
+      "f1": 0.865633
+    },
+    {
+      "id": "stylist-0123",
+      "scenario": "budget",
+      "precision": 0.904477,
+      "recall": 0.87862,
+      "f1": 0.891361
+    },
+    {
+      "id": "stylist-0124",
+      "scenario": "budget",
+      "precision": 0.920882,
+      "recall": 0.911309,
+      "f1": 0.91607
+    },
+    {
+      "id": "stylist-0125",
+      "scenario": "budget",
+      "precision": 0.899239,
+      "recall": 0.855711,
+      "f1": 0.876935
+    },
+    {
+      "id": "stylist-0126",
+      "scenario": "budget",
+      "precision": 0.86308,
+      "recall": 0.856577,
+      "f1": 0.859816
+    },
+    {
+      "id": "stylist-0127",
+      "scenario": "budget",
+      "precision": 0.909734,
+      "recall": 0.874574,
+      "f1": 0.891807
+    },
+    {
+      "id": "stylist-0128",
+      "scenario": "budget",
+      "precision": 0.900926,
+      "recall": 0.8663,
+      "f1": 0.883274
+    },
+    {
+      "id": "stylist-0129",
+      "scenario": "budget",
+      "precision": 0.878142,
+      "recall": 0.86061,
+      "f1": 0.869288
+    },
+    {
+      "id": "stylist-0130",
+      "scenario": "budget",
+      "precision": 0.904444,
+      "recall": 0.904207,
+      "f1": 0.904326
+    },
+    {
+      "id": "stylist-0131",
+      "scenario": "budget",
+      "precision": 0.918283,
+      "recall": 0.887763,
+      "f1": 0.902765
+    },
+    {
+      "id": "stylist-0132",
+      "scenario": "budget",
+      "precision": 0.922211,
+      "recall": 0.905295,
+      "f1": 0.913675
+    },
+    {
+      "id": "stylist-0133",
+      "scenario": "budget",
+      "precision": 0.905744,
+      "recall": 0.874874,
+      "f1": 0.890041
+    },
+    {
+      "id": "stylist-0134",
+      "scenario": "budget",
+      "precision": 0.930369,
+      "recall": 0.907109,
+      "f1": 0.918592
+    },
+    {
+      "id": "stylist-0135",
+      "scenario": "budget",
+      "precision": 0.919666,
+      "recall": 0.871033,
+      "f1": 0.894689
+    },
+    {
+      "id": "stylist-0136",
+      "scenario": "budget",
+      "precision": 0.939502,
+      "recall": 0.864813,
+      "f1": 0.900612
+    },
+    {
+      "id": "stylist-0137",
+      "scenario": "budget",
+      "precision": 0.912069,
+      "recall": 0.870438,
+      "f1": 0.890767
+    },
+    {
+      "id": "stylist-0138",
+      "scenario": "budget",
+      "precision": 0.910165,
+      "recall": 0.868049,
+      "f1": 0.888608
+    },
+    {
+      "id": "stylist-0139",
+      "scenario": "budget",
+      "precision": 0.930905,
+      "recall": 0.880181,
+      "f1": 0.904833
+    },
+    {
+      "id": "stylist-0140",
+      "scenario": "budget",
+      "precision": 0.903934,
+      "recall": 0.880258,
+      "f1": 0.891939
+    },
+    {
+      "id": "stylist-0141",
+      "scenario": "budget",
+      "precision": 0.933963,
+      "recall": 0.890845,
+      "f1": 0.911895
+    },
+    {
+      "id": "stylist-0142",
+      "scenario": "budget",
+      "precision": 0.895733,
+      "recall": 0.888068,
+      "f1": 0.891884
+    },
+    {
+      "id": "stylist-0143",
+      "scenario": "budget",
+      "precision": 0.872774,
+      "recall": 0.884147,
+      "f1": 0.878424
+    },
+    {
+      "id": "stylist-0144",
+      "scenario": "budget",
+      "precision": 0.873961,
+      "recall": 0.863277,
+      "f1": 0.868586
+    },
+    {
+      "id": "stylist-0145",
+      "scenario": "budget",
+      "precision": 0.883071,
+      "recall": 0.857432,
+      "f1": 0.870062
+    },
+    {
+      "id": "stylist-0146",
+      "scenario": "budget",
+      "precision": 0.936048,
+      "recall": 0.879576,
+      "f1": 0.906934
+    },
+    {
+      "id": "stylist-0147",
+      "scenario": "budget",
+      "precision": 0.921547,
+      "recall": 0.881476,
+      "f1": 0.901066
+    },
+    {
+      "id": "stylist-0148",
+      "scenario": "budget",
+      "precision": 0.897137,
+      "recall": 0.881124,
+      "f1": 0.889058
+    },
+    {
+      "id": "stylist-0149",
+      "scenario": "budget",
+      "precision": 0.891434,
+      "recall": 0.868142,
+      "f1": 0.879634
+    },
+    {
+      "id": "stylist-0150",
+      "scenario": "budget",
+      "precision": 0.93341,
+      "recall": 0.902315,
+      "f1": 0.917599
+    },
+    {
+      "id": "stylist-0151",
+      "scenario": "budget",
+      "precision": 0.90317,
+      "recall": 0.885687,
+      "f1": 0.894343
+    },
+    {
+      "id": "stylist-0152",
+      "scenario": "budget",
+      "precision": 0.882212,
+      "recall": 0.868996,
+      "f1": 0.875554
+    },
+    {
+      "id": "stylist-0153",
+      "scenario": "budget",
+      "precision": 0.900367,
+      "recall": 0.891326,
+      "f1": 0.895824
+    },
+    {
+      "id": "stylist-0154",
+      "scenario": "budget",
+      "precision": 0.906315,
+      "recall": 0.863352,
+      "f1": 0.884312
+    },
+    {
+      "id": "stylist-0155",
+      "scenario": "budget",
+      "precision": 0.877416,
+      "recall": 0.871818,
+      "f1": 0.874608
+    },
+    {
+      "id": "stylist-0156",
+      "scenario": "budget",
+      "precision": 0.88697,
+      "recall": 0.875447,
+      "f1": 0.881171
+    },
+    {
+      "id": "stylist-0157",
+      "scenario": "budget",
+      "precision": 0.913307,
+      "recall": 0.862668,
+      "f1": 0.887265
+    },
+    {
+      "id": "stylist-0158",
+      "scenario": "budget",
+      "precision": 0.883253,
+      "recall": 0.871823,
+      "f1": 0.877501
+    },
+    {
+      "id": "stylist-0159",
+      "scenario": "budget",
+      "precision": 0.890596,
+      "recall": 0.875632,
+      "f1": 0.883051
+    },
+    {
+      "id": "stylist-0160",
+      "scenario": "budget",
+      "precision": 0.868747,
+      "recall": 0.868756,
+      "f1": 0.868752
+    },
+    {
+      "id": "stylist-0161",
+      "scenario": "budget",
+      "precision": 0.934763,
+      "recall": 0.880261,
+      "f1": 0.906694
+    },
+    {
+      "id": "stylist-0162",
+      "scenario": "budget",
+      "precision": 0.955014,
+      "recall": 0.89584,
+      "f1": 0.924481
+    },
+    {
+      "id": "stylist-0163",
+      "scenario": "budget",
+      "precision": 0.91376,
+      "recall": 0.870782,
+      "f1": 0.891754
+    },
+    {
+      "id": "stylist-0164",
+      "scenario": "budget",
+      "precision": 0.906804,
+      "recall": 0.855493,
+      "f1": 0.880401
+    },
+    {
+      "id": "stylist-0165",
+      "scenario": "budget",
+      "precision": 0.901648,
+      "recall": 0.856215,
+      "f1": 0.878344
+    },
+    {
+      "id": "stylist-0166",
+      "scenario": "budget",
+      "precision": 0.913378,
+      "recall": 0.86929,
+      "f1": 0.890789
+    },
+    {
+      "id": "stylist-0167",
+      "scenario": "budget",
+      "precision": 0.896435,
+      "recall": 0.86883,
+      "f1": 0.882416
+    },
+    {
+      "id": "stylist-0168",
+      "scenario": "budget",
+      "precision": 0.904609,
+      "recall": 0.857333,
+      "f1": 0.880337
+    },
+    {
+      "id": "stylist-0169",
+      "scenario": "budget",
+      "precision": 0.906756,
+      "recall": 0.891824,
+      "f1": 0.899228
+    },
+    {
+      "id": "stylist-0170",
+      "scenario": "budget",
+      "precision": 0.888489,
+      "recall": 0.879605,
+      "f1": 0.884024
+    },
+    {
+      "id": "stylist-0171",
+      "scenario": "budget",
+      "precision": 0.905182,
+      "recall": 0.895412,
+      "f1": 0.900271
+    },
+    {
+      "id": "stylist-0172",
+      "scenario": "budget",
+      "precision": 0.916288,
+      "recall": 0.897267,
+      "f1": 0.906678
+    },
+    {
+      "id": "stylist-0173",
+      "scenario": "budget",
+      "precision": 0.907446,
+      "recall": 0.85646,
+      "f1": 0.881216
+    },
+    {
+      "id": "stylist-0174",
+      "scenario": "budget",
+      "precision": 0.931403,
+      "recall": 0.877875,
+      "f1": 0.903847
+    },
+    {
+      "id": "stylist-0175",
+      "scenario": "budget",
+      "precision": 0.940858,
+      "recall": 0.873973,
+      "f1": 0.906183
+    },
+    {
+      "id": "stylist-0176",
+      "scenario": "budget",
+      "precision": 0.92238,
+      "recall": 0.863101,
+      "f1": 0.891756
+    },
+    {
+      "id": "stylist-0177",
+      "scenario": "budget",
+      "precision": 0.907185,
+      "recall": 0.863757,
+      "f1": 0.884939
+    },
+    {
+      "id": "stylist-0178",
+      "scenario": "budget",
+      "precision": 0.872357,
+      "recall": 0.855212,
+      "f1": 0.863699
+    },
+    {
+      "id": "stylist-0179",
+      "scenario": "budget",
+      "precision": 0.873613,
+      "recall": 0.856636,
+      "f1": 0.865041
+    },
+    {
+      "id": "stylist-0180",
+      "scenario": "budget",
+      "precision": 0.881463,
+      "recall": 0.875009,
+      "f1": 0.878224
+    },
+    {
+      "id": "stylist-0181",
+      "scenario": "budget",
+      "precision": 0.899137,
+      "recall": 0.886187,
+      "f1": 0.892615
+    },
+    {
+      "id": "stylist-0182",
+      "scenario": "budget",
+      "precision": 0.881373,
+      "recall": 0.851753,
+      "f1": 0.86631
+    },
+    {
+      "id": "stylist-0183",
+      "scenario": "budget",
+      "precision": 0.930215,
+      "recall": 0.899562,
+      "f1": 0.914631
+    },
+    {
+      "id": "stylist-0184",
+      "scenario": "budget",
+      "precision": 0.898771,
+      "recall": 0.874738,
+      "f1": 0.886592
+    },
+    {
+      "id": "stylist-0185",
+      "scenario": "budget",
+      "precision": 0.916307,
+      "recall": 0.861106,
+      "f1": 0.887849
+    },
+    {
+      "id": "stylist-0186",
+      "scenario": "budget",
+      "precision": 0.919322,
+      "recall": 0.862848,
+      "f1": 0.89019
+    },
+    {
+      "id": "stylist-0187",
+      "scenario": "budget",
+      "precision": 0.904257,
+      "recall": 0.87554,
+      "f1": 0.889667
+    },
+    {
+      "id": "stylist-0188",
+      "scenario": "budget",
+      "precision": 0.864074,
+      "recall": 0.850968,
+      "f1": 0.857471
+    },
+    {
+      "id": "stylist-0189",
+      "scenario": "budget",
+      "precision": 0.902188,
+      "recall": 0.870483,
+      "f1": 0.886052
+    },
+    {
+      "id": "stylist-0190",
+      "scenario": "budget",
+      "precision": 0.875716,
+      "recall": 0.878257,
+      "f1": 0.876985
+    },
+    {
+      "id": "stylist-0191",
+      "scenario": "budget",
+      "precision": 0.927991,
+      "recall": 0.893711,
+      "f1": 0.910528
+    },
+    {
+      "id": "stylist-0192",
+      "scenario": "budget",
+      "precision": 0.917443,
+      "recall": 0.885317,
+      "f1": 0.901094
+    },
+    {
+      "id": "stylist-0193",
+      "scenario": "budget",
+      "precision": 0.934825,
+      "recall": 0.884342,
+      "f1": 0.908883
+    },
+    {
+      "id": "stylist-0194",
+      "scenario": "budget",
+      "precision": 0.92566,
+      "recall": 0.883426,
+      "f1": 0.90405
+    },
+    {
+      "id": "stylist-0195",
+      "scenario": "budget",
+      "precision": 0.903859,
+      "recall": 0.853194,
+      "f1": 0.877796
+    },
+    {
+      "id": "stylist-0196",
+      "scenario": "budget",
+      "precision": 0.926314,
+      "recall": 0.883248,
+      "f1": 0.904269
+    },
+    {
+      "id": "stylist-0197",
+      "scenario": "budget",
+      "precision": 0.913918,
+      "recall": 0.84778,
+      "f1": 0.879608
+    },
+    {
+      "id": "stylist-0198",
+      "scenario": "budget",
+      "precision": 0.87145,
+      "recall": 0.855695,
+      "f1": 0.8635
+    },
+    {
+      "id": "stylist-0199",
+      "scenario": "budget",
+      "precision": 0.926523,
+      "recall": 0.880037,
+      "f1": 0.902682
+    },
+    {
+      "id": "stylist-0200",
+      "scenario": "budget",
+      "precision": 0.918013,
+      "recall": 0.899125,
+      "f1": 0.908471
+    },
+    {
+      "id": "stylist-0201",
+      "scenario": "clothing_constraint",
+      "precision": 0.899441,
+      "recall": 0.868627,
+      "f1": 0.883766
+    },
+    {
+      "id": "stylist-0202",
+      "scenario": "clothing_constraint",
+      "precision": 0.903147,
+      "recall": 0.889767,
+      "f1": 0.896407
+    },
+    {
+      "id": "stylist-0203",
+      "scenario": "clothing_constraint",
+      "precision": 0.910615,
+      "recall": 0.868114,
+      "f1": 0.888857
+    },
+    {
+      "id": "stylist-0204",
+      "scenario": "clothing_constraint",
+      "precision": 0.877769,
+      "recall": 0.860251,
+      "f1": 0.868922
+    },
+    {
+      "id": "stylist-0205",
+      "scenario": "clothing_constraint",
+      "precision": 0.862278,
+      "recall": 0.856722,
+      "f1": 0.859491
+    },
+    {
+      "id": "stylist-0206",
+      "scenario": "clothing_constraint",
+      "precision": 0.870829,
+      "recall": 0.834172,
+      "f1": 0.852107
+    },
+    {
+      "id": "stylist-0207",
+      "scenario": "clothing_constraint",
+      "precision": 0.893928,
+      "recall": 0.891727,
+      "f1": 0.892826
+    },
+    {
+      "id": "stylist-0208",
+      "scenario": "clothing_constraint",
+      "precision": 0.909055,
+      "recall": 0.880247,
+      "f1": 0.894419
+    },
+    {
+      "id": "stylist-0209",
+      "scenario": "clothing_constraint",
+      "precision": 0.861093,
+      "recall": 0.867014,
+      "f1": 0.864043
+    },
+    {
+      "id": "stylist-0210",
+      "scenario": "clothing_constraint",
+      "precision": 0.936789,
+      "recall": 0.859909,
+      "f1": 0.896704
+    },
+    {
+      "id": "stylist-0211",
+      "scenario": "clothing_constraint",
+      "precision": 0.868152,
+      "recall": 0.861535,
+      "f1": 0.864831
+    },
+    {
+      "id": "stylist-0212",
+      "scenario": "clothing_constraint",
+      "precision": 0.890994,
+      "recall": 0.866562,
+      "f1": 0.878608
+    },
+    {
+      "id": "stylist-0213",
+      "scenario": "clothing_constraint",
+      "precision": 0.915644,
+      "recall": 0.864484,
+      "f1": 0.889329
+    },
+    {
+      "id": "stylist-0214",
+      "scenario": "clothing_constraint",
+      "precision": 0.888401,
+      "recall": 0.870362,
+      "f1": 0.879289
+    },
+    {
+      "id": "stylist-0215",
+      "scenario": "clothing_constraint",
+      "precision": 0.931505,
+      "recall": 0.880703,
+      "f1": 0.905392
+    },
+    {
+      "id": "stylist-0216",
+      "scenario": "clothing_constraint",
+      "precision": 0.866947,
+      "recall": 0.87561,
+      "f1": 0.871257
+    },
+    {
+      "id": "stylist-0217",
+      "scenario": "clothing_constraint",
+      "precision": 0.912885,
+      "recall": 0.879326,
+      "f1": 0.895791
+    },
+    {
+      "id": "stylist-0218",
+      "scenario": "clothing_constraint",
+      "precision": 0.93357,
+      "recall": 0.872838,
+      "f1": 0.902183
+    },
+    {
+      "id": "stylist-0219",
+      "scenario": "clothing_constraint",
+      "precision": 0.891761,
+      "recall": 0.871585,
+      "f1": 0.881558
+    },
+    {
+      "id": "stylist-0220",
+      "scenario": "clothing_constraint",
+      "precision": 0.875305,
+      "recall": 0.881793,
+      "f1": 0.878537
+    },
+    {
+      "id": "stylist-0221",
+      "scenario": "clothing_constraint",
+      "precision": 0.875224,
+      "recall": 0.890307,
+      "f1": 0.882701
+    },
+    {
+      "id": "stylist-0222",
+      "scenario": "clothing_constraint",
+      "precision": 0.893589,
+      "recall": 0.884413,
+      "f1": 0.888977
+    },
+    {
+      "id": "stylist-0223",
+      "scenario": "clothing_constraint",
+      "precision": 0.901491,
+      "recall": 0.880882,
+      "f1": 0.891067
+    },
+    {
+      "id": "stylist-0224",
+      "scenario": "clothing_constraint",
+      "precision": 0.899403,
+      "recall": 0.882368,
+      "f1": 0.890804
+    },
+    {
+      "id": "stylist-0225",
+      "scenario": "clothing_constraint",
+      "precision": 0.860062,
+      "recall": 0.875459,
+      "f1": 0.867692
+    },
+    {
+      "id": "stylist-0226",
+      "scenario": "clothing_constraint",
+      "precision": 0.830939,
+      "recall": 0.860202,
+      "f1": 0.845318
+    },
+    {
+      "id": "stylist-0227",
+      "scenario": "clothing_constraint",
+      "precision": 0.930459,
+      "recall": 0.872459,
+      "f1": 0.900526
+    },
+    {
+      "id": "stylist-0228",
+      "scenario": "clothing_constraint",
+      "precision": 0.896136,
+      "recall": 0.876382,
+      "f1": 0.886149
+    },
+    {
+      "id": "stylist-0229",
+      "scenario": "clothing_constraint",
+      "precision": 0.88832,
+      "recall": 0.876791,
+      "f1": 0.882518
+    },
+    {
+      "id": "stylist-0230",
+      "scenario": "clothing_constraint",
+      "precision": 0.885662,
+      "recall": 0.884351,
+      "f1": 0.885006
+    },
+    {
+      "id": "stylist-0231",
+      "scenario": "clothing_constraint",
+      "precision": 0.886382,
+      "recall": 0.890235,
+      "f1": 0.888304
+    },
+    {
+      "id": "stylist-0232",
+      "scenario": "clothing_constraint",
+      "precision": 0.845506,
+      "recall": 0.881442,
+      "f1": 0.8631
+    },
+    {
+      "id": "stylist-0233",
+      "scenario": "clothing_constraint",
+      "precision": 0.89778,
+      "recall": 0.870057,
+      "f1": 0.883701
+    },
+    {
+      "id": "stylist-0234",
+      "scenario": "clothing_constraint",
+      "precision": 0.896316,
+      "recall": 0.90498,
+      "f1": 0.900627
+    },
+    {
+      "id": "stylist-0235",
+      "scenario": "clothing_constraint",
+      "precision": 0.91287,
+      "recall": 0.884002,
+      "f1": 0.898204
+    },
+    {
+      "id": "stylist-0236",
+      "scenario": "clothing_constraint",
+      "precision": 0.871712,
+      "recall": 0.875932,
+      "f1": 0.873817
+    },
+    {
+      "id": "stylist-0237",
+      "scenario": "clothing_constraint",
+      "precision": 0.934672,
+      "recall": 0.893578,
+      "f1": 0.913663
+    },
+    {
+      "id": "stylist-0238",
+      "scenario": "clothing_constraint",
+      "precision": 0.897572,
+      "recall": 0.883924,
+      "f1": 0.890696
+    },
+    {
+      "id": "stylist-0239",
+      "scenario": "clothing_constraint",
+      "precision": 0.891467,
+      "recall": 0.884643,
+      "f1": 0.888042
+    },
+    {
+      "id": "stylist-0240",
+      "scenario": "clothing_constraint",
+      "precision": 0.904453,
+      "recall": 0.897214,
+      "f1": 0.900819
+    },
+    {
+      "id": "stylist-0241",
+      "scenario": "clothing_constraint",
+      "precision": 0.889178,
+      "recall": 0.894337,
+      "f1": 0.89175
+    },
+    {
+      "id": "stylist-0242",
+      "scenario": "clothing_constraint",
+      "precision": 0.903113,
+      "recall": 0.88191,
+      "f1": 0.892385
+    },
+    {
+      "id": "stylist-0243",
+      "scenario": "clothing_constraint",
+      "precision": 0.87243,
+      "recall": 0.849045,
+      "f1": 0.860578
+    },
+    {
+      "id": "stylist-0244",
+      "scenario": "clothing_constraint",
+      "precision": 0.892016,
+      "recall": 0.879939,
+      "f1": 0.885937
+    },
+    {
+      "id": "stylist-0245",
+      "scenario": "clothing_constraint",
+      "precision": 0.930016,
+      "recall": 0.884072,
+      "f1": 0.906462
+    },
+    {
+      "id": "stylist-0246",
+      "scenario": "clothing_constraint",
+      "precision": 0.892026,
+      "recall": 0.864848,
+      "f1": 0.878227
+    },
+    {
+      "id": "stylist-0247",
+      "scenario": "clothing_constraint",
+      "precision": 0.848857,
+      "recall": 0.878271,
+      "f1": 0.863314
+    },
+    {
+      "id": "stylist-0248",
+      "scenario": "clothing_constraint",
+      "precision": 0.909702,
+      "recall": 0.86915,
+      "f1": 0.888964
+    },
+    {
+      "id": "stylist-0249",
+      "scenario": "clothing_constraint",
+      "precision": 0.89244,
+      "recall": 0.859664,
+      "f1": 0.875745
+    },
+    {
+      "id": "stylist-0250",
+      "scenario": "clothing_constraint",
+      "precision": 0.873657,
+      "recall": 0.865852,
+      "f1": 0.869737
+    },
+    {
+      "id": "stylist-0251",
+      "scenario": "clothing_constraint",
+      "precision": 0.891635,
+      "recall": 0.885283,
+      "f1": 0.888448
+    },
+    {
+      "id": "stylist-0252",
+      "scenario": "clothing_constraint",
+      "precision": 0.90953,
+      "recall": 0.87067,
+      "f1": 0.889676
+    },
+    {
+      "id": "stylist-0253",
+      "scenario": "clothing_constraint",
+      "precision": 0.901049,
+      "recall": 0.863626,
+      "f1": 0.88194
+    },
+    {
+      "id": "stylist-0254",
+      "scenario": "clothing_constraint",
+      "precision": 0.883571,
+      "recall": 0.878355,
+      "f1": 0.880955
+    },
+    {
+      "id": "stylist-0255",
+      "scenario": "clothing_constraint",
+      "precision": 0.917464,
+      "recall": 0.888666,
+      "f1": 0.902835
+    },
+    {
+      "id": "stylist-0256",
+      "scenario": "clothing_constraint",
+      "precision": 0.870185,
+      "recall": 0.8809,
+      "f1": 0.87551
+    },
+    {
+      "id": "stylist-0257",
+      "scenario": "clothing_constraint",
+      "precision": 0.906536,
+      "recall": 0.882331,
+      "f1": 0.89427
+    },
+    {
+      "id": "stylist-0258",
+      "scenario": "clothing_constraint",
+      "precision": 0.895249,
+      "recall": 0.874401,
+      "f1": 0.884702
+    },
+    {
+      "id": "stylist-0259",
+      "scenario": "clothing_constraint",
+      "precision": 0.916845,
+      "recall": 0.872538,
+      "f1": 0.894143
+    },
+    {
+      "id": "stylist-0260",
+      "scenario": "clothing_constraint",
+      "precision": 0.911171,
+      "recall": 0.878355,
+      "f1": 0.894462
+    },
+    {
+      "id": "stylist-0261",
+      "scenario": "clothing_constraint",
+      "precision": 0.917188,
+      "recall": 0.876096,
+      "f1": 0.896171
+    },
+    {
+      "id": "stylist-0262",
+      "scenario": "clothing_constraint",
+      "precision": 0.890865,
+      "recall": 0.89007,
+      "f1": 0.890468
+    },
+    {
+      "id": "stylist-0263",
+      "scenario": "clothing_constraint",
+      "precision": 0.89997,
+      "recall": 0.877507,
+      "f1": 0.888596
+    },
+    {
+      "id": "stylist-0264",
+      "scenario": "clothing_constraint",
+      "precision": 0.888085,
+      "recall": 0.897837,
+      "f1": 0.892934
+    },
+    {
+      "id": "stylist-0265",
+      "scenario": "clothing_constraint",
+      "precision": 0.866564,
+      "recall": 0.87978,
+      "f1": 0.873122
+    },
+    {
+      "id": "stylist-0266",
+      "scenario": "clothing_constraint",
+      "precision": 0.897762,
+      "recall": 0.88258,
+      "f1": 0.890106
+    },
+    {
+      "id": "stylist-0267",
+      "scenario": "clothing_constraint",
+      "precision": 0.903635,
+      "recall": 0.900145,
+      "f1": 0.901887
+    },
+    {
+      "id": "stylist-0268",
+      "scenario": "clothing_constraint",
+      "precision": 0.949436,
+      "recall": 0.883472,
+      "f1": 0.915267
+    },
+    {
+      "id": "stylist-0269",
+      "scenario": "clothing_constraint",
+      "precision": 0.886781,
+      "recall": 0.860922,
+      "f1": 0.87366
+    },
+    {
+      "id": "stylist-0270",
+      "scenario": "clothing_constraint",
+      "precision": 0.88383,
+      "recall": 0.870111,
+      "f1": 0.876917
+    },
+    {
+      "id": "stylist-0271",
+      "scenario": "clothing_constraint",
+      "precision": 0.908726,
+      "recall": 0.883084,
+      "f1": 0.895721
+    },
+    {
+      "id": "stylist-0272",
+      "scenario": "clothing_constraint",
+      "precision": 0.903126,
+      "recall": 0.885035,
+      "f1": 0.893989
+    },
+    {
+      "id": "stylist-0273",
+      "scenario": "clothing_constraint",
+      "precision": 0.886661,
+      "recall": 0.873642,
+      "f1": 0.880103
+    },
+    {
+      "id": "stylist-0274",
+      "scenario": "clothing_constraint",
+      "precision": 0.90091,
+      "recall": 0.884119,
+      "f1": 0.892435
+    },
+    {
+      "id": "stylist-0275",
+      "scenario": "clothing_constraint",
+      "precision": 0.874359,
+      "recall": 0.883434,
+      "f1": 0.878873
+    },
+    {
+      "id": "stylist-0276",
+      "scenario": "clothing_constraint",
+      "precision": 0.878738,
+      "recall": 0.873635,
+      "f1": 0.876179
+    },
+    {
+      "id": "stylist-0277",
+      "scenario": "clothing_constraint",
+      "precision": 0.907726,
+      "recall": 0.874539,
+      "f1": 0.890824
+    },
+    {
+      "id": "stylist-0278",
+      "scenario": "clothing_constraint",
+      "precision": 0.89935,
+      "recall": 0.886065,
+      "f1": 0.892658
+    },
+    {
+      "id": "stylist-0279",
+      "scenario": "clothing_constraint",
+      "precision": 0.877092,
+      "recall": 0.875935,
+      "f1": 0.876513
+    },
+    {
+      "id": "stylist-0280",
+      "scenario": "clothing_constraint",
+      "precision": 0.906089,
+      "recall": 0.884731,
+      "f1": 0.895283
+    },
+    {
+      "id": "stylist-0281",
+      "scenario": "clothing_constraint",
+      "precision": 0.911754,
+      "recall": 0.877547,
+      "f1": 0.894323
+    },
+    {
+      "id": "stylist-0282",
+      "scenario": "clothing_constraint",
+      "precision": 0.888041,
+      "recall": 0.871653,
+      "f1": 0.879771
+    },
+    {
+      "id": "stylist-0283",
+      "scenario": "clothing_constraint",
+      "precision": 0.93738,
+      "recall": 0.868623,
+      "f1": 0.901693
+    },
+    {
+      "id": "stylist-0284",
+      "scenario": "clothing_constraint",
+      "precision": 0.880792,
+      "recall": 0.888293,
+      "f1": 0.884527
+    },
+    {
+      "id": "stylist-0285",
+      "scenario": "clothing_constraint",
+      "precision": 0.900618,
+      "recall": 0.88645,
+      "f1": 0.893478
+    },
+    {
+      "id": "stylist-0286",
+      "scenario": "clothing_constraint",
+      "precision": 0.879224,
+      "recall": 0.867379,
+      "f1": 0.873262
+    },
+    {
+      "id": "stylist-0287",
+      "scenario": "clothing_constraint",
+      "precision": 0.901014,
+      "recall": 0.895317,
+      "f1": 0.898157
+    },
+    {
+      "id": "stylist-0288",
+      "scenario": "clothing_constraint",
+      "precision": 0.881327,
+      "recall": 0.889992,
+      "f1": 0.885638
+    },
+    {
+      "id": "stylist-0289",
+      "scenario": "clothing_constraint",
+      "precision": 0.83382,
+      "recall": 0.870329,
+      "f1": 0.851683
+    },
+    {
+      "id": "stylist-0290",
+      "scenario": "clothing_constraint",
+      "precision": 0.867952,
+      "recall": 0.862216,
+      "f1": 0.865074
+    },
+    {
+      "id": "stylist-0291",
+      "scenario": "clothing_constraint",
+      "precision": 0.921266,
+      "recall": 0.887202,
+      "f1": 0.903913
+    },
+    {
+      "id": "stylist-0292",
+      "scenario": "clothing_constraint",
+      "precision": 0.920358,
+      "recall": 0.879738,
+      "f1": 0.89959
+    },
+    {
+      "id": "stylist-0293",
+      "scenario": "clothing_constraint",
+      "precision": 0.877681,
+      "recall": 0.872537,
+      "f1": 0.875102
+    },
+    {
+      "id": "stylist-0294",
+      "scenario": "clothing_constraint",
+      "precision": 0.89271,
+      "recall": 0.874594,
+      "f1": 0.883559
+    },
+    {
+      "id": "stylist-0295",
+      "scenario": "clothing_constraint",
+      "precision": 0.882164,
+      "recall": 0.874534,
+      "f1": 0.878332
+    },
+    {
+      "id": "stylist-0296",
+      "scenario": "clothing_constraint",
+      "precision": 0.875143,
+      "recall": 0.875818,
+      "f1": 0.87548
+    },
+    {
+      "id": "stylist-0297",
+      "scenario": "clothing_constraint",
+      "precision": 0.864344,
+      "recall": 0.880794,
+      "f1": 0.872492
+    },
+    {
+      "id": "stylist-0298",
+      "scenario": "clothing_constraint",
+      "precision": 0.928522,
+      "recall": 0.879586,
+      "f1": 0.903392
+    },
+    {
+      "id": "stylist-0299",
+      "scenario": "clothing_constraint",
+      "precision": 0.9171,
+      "recall": 0.884321,
+      "f1": 0.900413
+    },
+    {
+      "id": "stylist-0300",
+      "scenario": "clothing_constraint",
+      "precision": 0.87598,
+      "recall": 0.881162,
+      "f1": 0.878563
+    },
+    {
+      "id": "stylist-0301",
+      "scenario": "voluntary_measurements",
+      "precision": 0.906449,
+      "recall": 0.863911,
+      "f1": 0.884669
+    },
+    {
+      "id": "stylist-0302",
+      "scenario": "voluntary_measurements",
+      "precision": 0.897959,
+      "recall": 0.862344,
+      "f1": 0.879791
+    },
+    {
+      "id": "stylist-0303",
+      "scenario": "voluntary_measurements",
+      "precision": 0.864989,
+      "recall": 0.857875,
+      "f1": 0.861417
+    },
+    {
+      "id": "stylist-0304",
+      "scenario": "voluntary_measurements",
+      "precision": 0.912613,
+      "recall": 0.875787,
+      "f1": 0.893821
+    },
+    {
+      "id": "stylist-0305",
+      "scenario": "voluntary_measurements",
+      "precision": 0.884502,
+      "recall": 0.849627,
+      "f1": 0.866714
+    },
+    {
+      "id": "stylist-0306",
+      "scenario": "voluntary_measurements",
+      "precision": 0.900752,
+      "recall": 0.871622,
+      "f1": 0.885948
+    },
+    {
+      "id": "stylist-0307",
+      "scenario": "voluntary_measurements",
+      "precision": 0.925804,
+      "recall": 0.87436,
+      "f1": 0.899347
+    },
+    {
+      "id": "stylist-0308",
+      "scenario": "voluntary_measurements",
+      "precision": 0.913324,
+      "recall": 0.876661,
+      "f1": 0.894617
+    },
+    {
+      "id": "stylist-0309",
+      "scenario": "voluntary_measurements",
+      "precision": 0.928145,
+      "recall": 0.861563,
+      "f1": 0.893615
+    },
+    {
+      "id": "stylist-0310",
+      "scenario": "voluntary_measurements",
+      "precision": 0.935555,
+      "recall": 0.87964,
+      "f1": 0.906736
+    },
+    {
+      "id": "stylist-0311",
+      "scenario": "voluntary_measurements",
+      "precision": 0.910187,
+      "recall": 0.859015,
+      "f1": 0.883861
+    },
+    {
+      "id": "stylist-0312",
+      "scenario": "voluntary_measurements",
+      "precision": 0.927534,
+      "recall": 0.872713,
+      "f1": 0.899289
+    },
+    {
+      "id": "stylist-0313",
+      "scenario": "voluntary_measurements",
+      "precision": 0.91375,
+      "recall": 0.862885,
+      "f1": 0.887589
+    },
+    {
+      "id": "stylist-0314",
+      "scenario": "voluntary_measurements",
+      "precision": 0.901326,
+      "recall": 0.86942,
+      "f1": 0.885086
+    },
+    {
+      "id": "stylist-0315",
+      "scenario": "voluntary_measurements",
+      "precision": 0.916706,
+      "recall": 0.875172,
+      "f1": 0.895458
+    },
+    {
+      "id": "stylist-0316",
+      "scenario": "voluntary_measurements",
+      "precision": 0.890756,
+      "recall": 0.852083,
+      "f1": 0.87099
+    },
+    {
+      "id": "stylist-0317",
+      "scenario": "voluntary_measurements",
+      "precision": 0.923635,
+      "recall": 0.875336,
+      "f1": 0.898837
+    },
+    {
+      "id": "stylist-0318",
+      "scenario": "voluntary_measurements",
+      "precision": 0.903634,
+      "recall": 0.860307,
+      "f1": 0.881438
+    },
+    {
+      "id": "stylist-0319",
+      "scenario": "voluntary_measurements",
+      "precision": 0.896081,
+      "recall": 0.850291,
+      "f1": 0.872586
+    },
+    {
+      "id": "stylist-0320",
+      "scenario": "voluntary_measurements",
+      "precision": 0.901131,
+      "recall": 0.874392,
+      "f1": 0.88756
+    },
+    {
+      "id": "stylist-0321",
+      "scenario": "voluntary_measurements",
+      "precision": 0.925681,
+      "recall": 0.872079,
+      "f1": 0.898081
+    },
+    {
+      "id": "stylist-0322",
+      "scenario": "voluntary_measurements",
+      "precision": 0.901662,
+      "recall": 0.87757,
+      "f1": 0.889453
+    },
+    {
+      "id": "stylist-0323",
+      "scenario": "voluntary_measurements",
+      "precision": 0.908186,
+      "recall": 0.86187,
+      "f1": 0.884422
+    },
+    {
+      "id": "stylist-0324",
+      "scenario": "voluntary_measurements",
+      "precision": 0.891027,
+      "recall": 0.844103,
+      "f1": 0.866931
+    },
+    {
+      "id": "stylist-0325",
+      "scenario": "voluntary_measurements",
+      "precision": 0.919137,
+      "recall": 0.879578,
+      "f1": 0.898922
+    },
+    {
+      "id": "stylist-0326",
+      "scenario": "voluntary_measurements",
+      "precision": 0.924851,
+      "recall": 0.869061,
+      "f1": 0.896088
+    },
+    {
+      "id": "stylist-0327",
+      "scenario": "voluntary_measurements",
+      "precision": 0.90402,
+      "recall": 0.884454,
+      "f1": 0.89413
+    },
+    {
+      "id": "stylist-0328",
+      "scenario": "voluntary_measurements",
+      "precision": 0.908341,
+      "recall": 0.859001,
+      "f1": 0.882982
+    },
+    {
+      "id": "stylist-0329",
+      "scenario": "voluntary_measurements",
+      "precision": 0.909124,
+      "recall": 0.860466,
+      "f1": 0.884126
+    },
+    {
+      "id": "stylist-0330",
+      "scenario": "voluntary_measurements",
+      "precision": 0.903846,
+      "recall": 0.871304,
+      "f1": 0.887277
+    },
+    {
+      "id": "stylist-0331",
+      "scenario": "voluntary_measurements",
+      "precision": 0.896443,
+      "recall": 0.856474,
+      "f1": 0.876003
+    },
+    {
+      "id": "stylist-0332",
+      "scenario": "voluntary_measurements",
+      "precision": 0.885531,
+      "recall": 0.861688,
+      "f1": 0.873447
+    },
+    {
+      "id": "stylist-0333",
+      "scenario": "voluntary_measurements",
+      "precision": 0.898539,
+      "recall": 0.867911,
+      "f1": 0.88296
+    },
+    {
+      "id": "stylist-0334",
+      "scenario": "voluntary_measurements",
+      "precision": 0.917941,
+      "recall": 0.857303,
+      "f1": 0.886586
+    },
+    {
+      "id": "stylist-0335",
+      "scenario": "voluntary_measurements",
+      "precision": 0.91322,
+      "recall": 0.880435,
+      "f1": 0.896528
+    },
+    {
+      "id": "stylist-0336",
+      "scenario": "voluntary_measurements",
+      "precision": 0.907488,
+      "recall": 0.862603,
+      "f1": 0.884477
+    },
+    {
+      "id": "stylist-0337",
+      "scenario": "voluntary_measurements",
+      "precision": 0.908179,
+      "recall": 0.849312,
+      "f1": 0.87776
+    },
+    {
+      "id": "stylist-0338",
+      "scenario": "voluntary_measurements",
+      "precision": 0.904729,
+      "recall": 0.877583,
+      "f1": 0.89095
+    },
+    {
+      "id": "stylist-0339",
+      "scenario": "voluntary_measurements",
+      "precision": 0.920454,
+      "recall": 0.862085,
+      "f1": 0.890314
+    },
+    {
+      "id": "stylist-0340",
+      "scenario": "voluntary_measurements",
+      "precision": 0.910999,
+      "recall": 0.881096,
+      "f1": 0.895798
+    },
+    {
+      "id": "stylist-0341",
+      "scenario": "voluntary_measurements",
+      "precision": 0.912633,
+      "recall": 0.869715,
+      "f1": 0.890657
+    },
+    {
+      "id": "stylist-0342",
+      "scenario": "voluntary_measurements",
+      "precision": 0.891786,
+      "recall": 0.870304,
+      "f1": 0.880914
+    },
+    {
+      "id": "stylist-0343",
+      "scenario": "voluntary_measurements",
+      "precision": 0.913039,
+      "recall": 0.863115,
+      "f1": 0.887375
+    },
+    {
+      "id": "stylist-0344",
+      "scenario": "voluntary_measurements",
+      "precision": 0.88901,
+      "recall": 0.844627,
+      "f1": 0.86625
+    },
+    {
+      "id": "stylist-0345",
+      "scenario": "voluntary_measurements",
+      "precision": 0.916461,
+      "recall": 0.861033,
+      "f1": 0.887883
+    },
+    {
+      "id": "stylist-0346",
+      "scenario": "voluntary_measurements",
+      "precision": 0.939946,
+      "recall": 0.869211,
+      "f1": 0.903195
+    },
+    {
+      "id": "stylist-0347",
+      "scenario": "voluntary_measurements",
+      "precision": 0.905608,
+      "recall": 0.874163,
+      "f1": 0.889608
+    },
+    {
+      "id": "stylist-0348",
+      "scenario": "voluntary_measurements",
+      "precision": 0.924051,
+      "recall": 0.877317,
+      "f1": 0.900078
+    },
+    {
+      "id": "stylist-0349",
+      "scenario": "voluntary_measurements",
+      "precision": 0.898071,
+      "recall": 0.877091,
+      "f1": 0.887457
+    },
+    {
+      "id": "stylist-0350",
+      "scenario": "voluntary_measurements",
+      "precision": 0.914548,
+      "recall": 0.882009,
+      "f1": 0.897984
+    },
+    {
+      "id": "stylist-0351",
+      "scenario": "voluntary_measurements",
+      "precision": 0.913775,
+      "recall": 0.873786,
+      "f1": 0.893333
+    },
+    {
+      "id": "stylist-0352",
+      "scenario": "voluntary_measurements",
+      "precision": 0.914528,
+      "recall": 0.886212,
+      "f1": 0.900147
+    },
+    {
+      "id": "stylist-0353",
+      "scenario": "voluntary_measurements",
+      "precision": 0.900643,
+      "recall": 0.85967,
+      "f1": 0.879679
+    },
+    {
+      "id": "stylist-0354",
+      "scenario": "voluntary_measurements",
+      "precision": 0.886278,
+      "recall": 0.861313,
+      "f1": 0.873617
+    },
+    {
+      "id": "stylist-0355",
+      "scenario": "voluntary_measurements",
+      "precision": 0.912621,
+      "recall": 0.858625,
+      "f1": 0.8848
+    },
+    {
+      "id": "stylist-0356",
+      "scenario": "voluntary_measurements",
+      "precision": 0.912748,
+      "recall": 0.856764,
+      "f1": 0.883871
+    },
+    {
+      "id": "stylist-0357",
+      "scenario": "voluntary_measurements",
+      "precision": 0.914335,
+      "recall": 0.880974,
+      "f1": 0.897344
+    },
+    {
+      "id": "stylist-0358",
+      "scenario": "voluntary_measurements",
+      "precision": 0.917394,
+      "recall": 0.865608,
+      "f1": 0.890749
+    },
+    {
+      "id": "stylist-0359",
+      "scenario": "voluntary_measurements",
+      "precision": 0.949636,
+      "recall": 0.868617,
+      "f1": 0.907321
+    },
+    {
+      "id": "stylist-0360",
+      "scenario": "voluntary_measurements",
+      "precision": 0.888302,
+      "recall": 0.850106,
+      "f1": 0.868784
+    },
+    {
+      "id": "stylist-0361",
+      "scenario": "voluntary_measurements",
+      "precision": 0.896624,
+      "recall": 0.86445,
+      "f1": 0.880243
+    },
+    {
+      "id": "stylist-0362",
+      "scenario": "voluntary_measurements",
+      "precision": 0.90846,
+      "recall": 0.888608,
+      "f1": 0.898424
+    },
+    {
+      "id": "stylist-0363",
+      "scenario": "voluntary_measurements",
+      "precision": 0.897951,
+      "recall": 0.874144,
+      "f1": 0.885888
+    },
+    {
+      "id": "stylist-0364",
+      "scenario": "voluntary_measurements",
+      "precision": 0.902668,
+      "recall": 0.873321,
+      "f1": 0.887752
+    },
+    {
+      "id": "stylist-0365",
+      "scenario": "voluntary_measurements",
+      "precision": 0.914039,
+      "recall": 0.885701,
+      "f1": 0.899647
+    },
+    {
+      "id": "stylist-0366",
+      "scenario": "voluntary_measurements",
+      "precision": 0.90919,
+      "recall": 0.881746,
+      "f1": 0.895258
+    },
+    {
+      "id": "stylist-0367",
+      "scenario": "voluntary_measurements",
+      "precision": 0.932656,
+      "recall": 0.861521,
+      "f1": 0.895678
+    },
+    {
+      "id": "stylist-0368",
+      "scenario": "voluntary_measurements",
+      "precision": 0.932689,
+      "recall": 0.878036,
+      "f1": 0.904538
+    },
+    {
+      "id": "stylist-0369",
+      "scenario": "voluntary_measurements",
+      "precision": 0.907795,
+      "recall": 0.867421,
+      "f1": 0.887149
+    },
+    {
+      "id": "stylist-0370",
+      "scenario": "voluntary_measurements",
+      "precision": 0.935878,
+      "recall": 0.863141,
+      "f1": 0.898039
+    },
+    {
+      "id": "stylist-0371",
+      "scenario": "voluntary_measurements",
+      "precision": 0.898106,
+      "recall": 0.876719,
+      "f1": 0.887283
+    },
+    {
+      "id": "stylist-0372",
+      "scenario": "voluntary_measurements",
+      "precision": 0.886722,
+      "recall": 0.857484,
+      "f1": 0.871858
+    },
+    {
+      "id": "stylist-0373",
+      "scenario": "voluntary_measurements",
+      "precision": 0.897004,
+      "recall": 0.887826,
+      "f1": 0.892391
+    },
+    {
+      "id": "stylist-0374",
+      "scenario": "voluntary_measurements",
+      "precision": 0.93786,
+      "recall": 0.845569,
+      "f1": 0.889326
+    },
+    {
+      "id": "stylist-0375",
+      "scenario": "voluntary_measurements",
+      "precision": 0.878056,
+      "recall": 0.872603,
+      "f1": 0.875321
+    },
+    {
+      "id": "stylist-0376",
+      "scenario": "voluntary_measurements",
+      "precision": 0.942777,
+      "recall": 0.875466,
+      "f1": 0.907875
+    },
+    {
+      "id": "stylist-0377",
+      "scenario": "voluntary_measurements",
+      "precision": 0.916055,
+      "recall": 0.877435,
+      "f1": 0.896329
+    },
+    {
+      "id": "stylist-0378",
+      "scenario": "voluntary_measurements",
+      "precision": 0.932442,
+      "recall": 0.872103,
+      "f1": 0.901264
+    },
+    {
+      "id": "stylist-0379",
+      "scenario": "voluntary_measurements",
+      "precision": 0.925657,
+      "recall": 0.864811,
+      "f1": 0.8942
+    },
+    {
+      "id": "stylist-0380",
+      "scenario": "voluntary_measurements",
+      "precision": 0.879772,
+      "recall": 0.869686,
+      "f1": 0.8747
+    },
+    {
+      "id": "stylist-0381",
+      "scenario": "voluntary_measurements",
+      "precision": 0.902596,
+      "recall": 0.86692,
+      "f1": 0.884398
+    },
+    {
+      "id": "stylist-0382",
+      "scenario": "voluntary_measurements",
+      "precision": 0.893708,
+      "recall": 0.857038,
+      "f1": 0.874989
+    },
+    {
+      "id": "stylist-0383",
+      "scenario": "voluntary_measurements",
+      "precision": 0.903518,
+      "recall": 0.859052,
+      "f1": 0.880724
+    },
+    {
+      "id": "stylist-0384",
+      "scenario": "voluntary_measurements",
+      "precision": 0.933904,
+      "recall": 0.858021,
+      "f1": 0.894356
+    },
+    {
+      "id": "stylist-0385",
+      "scenario": "voluntary_measurements",
+      "precision": 0.913311,
+      "recall": 0.861342,
+      "f1": 0.886565
+    },
+    {
+      "id": "stylist-0386",
+      "scenario": "voluntary_measurements",
+      "precision": 0.905847,
+      "recall": 0.873282,
+      "f1": 0.889266
+    },
+    {
+      "id": "stylist-0387",
+      "scenario": "voluntary_measurements",
+      "precision": 0.90515,
+      "recall": 0.861418,
+      "f1": 0.882743
+    },
+    {
+      "id": "stylist-0388",
+      "scenario": "voluntary_measurements",
+      "precision": 0.940603,
+      "recall": 0.865707,
+      "f1": 0.901602
+    },
+    {
+      "id": "stylist-0389",
+      "scenario": "voluntary_measurements",
+      "precision": 0.903059,
+      "recall": 0.863488,
+      "f1": 0.88283
+    },
+    {
+      "id": "stylist-0390",
+      "scenario": "voluntary_measurements",
+      "precision": 0.892504,
+      "recall": 0.850355,
+      "f1": 0.87092
+    },
+    {
+      "id": "stylist-0391",
+      "scenario": "voluntary_measurements",
+      "precision": 0.907172,
+      "recall": 0.85584,
+      "f1": 0.880759
+    },
+    {
+      "id": "stylist-0392",
+      "scenario": "voluntary_measurements",
+      "precision": 0.898434,
+      "recall": 0.872915,
+      "f1": 0.885491
+    },
+    {
+      "id": "stylist-0393",
+      "scenario": "voluntary_measurements",
+      "precision": 0.879274,
+      "recall": 0.847771,
+      "f1": 0.863235
+    },
+    {
+      "id": "stylist-0394",
+      "scenario": "voluntary_measurements",
+      "precision": 0.90158,
+      "recall": 0.867744,
+      "f1": 0.884338
+    },
+    {
+      "id": "stylist-0395",
+      "scenario": "voluntary_measurements",
+      "precision": 0.832845,
+      "recall": 0.863692,
+      "f1": 0.847988
+    },
+    {
+      "id": "stylist-0396",
+      "scenario": "voluntary_measurements",
+      "precision": 0.90536,
+      "recall": 0.877585,
+      "f1": 0.891256
+    },
+    {
+      "id": "stylist-0397",
+      "scenario": "voluntary_measurements",
+      "precision": 0.885342,
+      "recall": 0.860348,
+      "f1": 0.872666
+    },
+    {
+      "id": "stylist-0398",
+      "scenario": "voluntary_measurements",
+      "precision": 0.925918,
+      "recall": 0.861147,
+      "f1": 0.892358
+    },
+    {
+      "id": "stylist-0399",
+      "scenario": "voluntary_measurements",
+      "precision": 0.899175,
+      "recall": 0.869088,
+      "f1": 0.883875
+    },
+    {
+      "id": "stylist-0400",
+      "scenario": "voluntary_measurements",
+      "precision": 0.892716,
+      "recall": 0.873771,
+      "f1": 0.883142
+    },
+    {
+      "id": "stylist-0401",
+      "scenario": "clarification",
+      "precision": 0.877171,
+      "recall": 0.863532,
+      "f1": 0.870298
+    },
+    {
+      "id": "stylist-0402",
+      "scenario": "clarification",
+      "precision": 0.887651,
+      "recall": 0.874513,
+      "f1": 0.881033
+    },
+    {
+      "id": "stylist-0403",
+      "scenario": "clarification",
+      "precision": 0.927243,
+      "recall": 0.888169,
+      "f1": 0.907285
+    },
+    {
+      "id": "stylist-0404",
+      "scenario": "clarification",
+      "precision": 0.8761,
+      "recall": 0.836017,
+      "f1": 0.855589
+    },
+    {
+      "id": "stylist-0405",
+      "scenario": "clarification",
+      "precision": 0.909495,
+      "recall": 0.924426,
+      "f1": 0.9169
+    },
+    {
+      "id": "stylist-0406",
+      "scenario": "clarification",
+      "precision": 0.872236,
+      "recall": 0.846319,
+      "f1": 0.859082
+    },
+    {
+      "id": "stylist-0407",
+      "scenario": "clarification",
+      "precision": 0.882693,
+      "recall": 0.848868,
+      "f1": 0.86545
+    },
+    {
+      "id": "stylist-0408",
+      "scenario": "clarification",
+      "precision": 0.894547,
+      "recall": 0.881769,
+      "f1": 0.888112
+    },
+    {
+      "id": "stylist-0409",
+      "scenario": "clarification",
+      "precision": 0.87199,
+      "recall": 0.837722,
+      "f1": 0.854512
+    },
+    {
+      "id": "stylist-0410",
+      "scenario": "clarification",
+      "precision": 0.90999,
+      "recall": 0.90276,
+      "f1": 0.90636
+    },
+    {
+      "id": "stylist-0411",
+      "scenario": "clarification",
+      "precision": 0.890211,
+      "recall": 0.896372,
+      "f1": 0.893281
+    },
+    {
+      "id": "stylist-0412",
+      "scenario": "clarification",
+      "precision": 0.889169,
+      "recall": 0.857516,
+      "f1": 0.873055
+    },
+    {
+      "id": "stylist-0413",
+      "scenario": "clarification",
+      "precision": 0.936944,
+      "recall": 0.868913,
+      "f1": 0.901647
+    },
+    {
+      "id": "stylist-0414",
+      "scenario": "clarification",
+      "precision": 0.907071,
+      "recall": 0.873635,
+      "f1": 0.890039
+    },
+    {
+      "id": "stylist-0415",
+      "scenario": "clarification",
+      "precision": 0.905774,
+      "recall": 0.852073,
+      "f1": 0.878103
+    },
+    {
+      "id": "stylist-0416",
+      "scenario": "clarification",
+      "precision": 0.923268,
+      "recall": 0.877336,
+      "f1": 0.899716
+    },
+    {
+      "id": "stylist-0417",
+      "scenario": "clarification",
+      "precision": 0.891645,
+      "recall": 0.857693,
+      "f1": 0.874339
+    },
+    {
+      "id": "stylist-0418",
+      "scenario": "clarification",
+      "precision": 0.899452,
+      "recall": 0.880498,
+      "f1": 0.889874
+    },
+    {
+      "id": "stylist-0419",
+      "scenario": "clarification",
+      "precision": 0.924013,
+      "recall": 0.880767,
+      "f1": 0.901872
+    },
+    {
+      "id": "stylist-0420",
+      "scenario": "clarification",
+      "precision": 0.885571,
+      "recall": 0.872573,
+      "f1": 0.879024
+    },
+    {
+      "id": "stylist-0421",
+      "scenario": "clarification",
+      "precision": 0.905569,
+      "recall": 0.897053,
+      "f1": 0.901291
+    },
+    {
+      "id": "stylist-0422",
+      "scenario": "clarification",
+      "precision": 0.90511,
+      "recall": 0.875917,
+      "f1": 0.890274
+    },
+    {
+      "id": "stylist-0423",
+      "scenario": "clarification",
+      "precision": 0.89579,
+      "recall": 0.890593,
+      "f1": 0.893184
+    },
+    {
+      "id": "stylist-0424",
+      "scenario": "clarification",
+      "precision": 0.910078,
+      "recall": 0.88177,
+      "f1": 0.895701
+    },
+    {
+      "id": "stylist-0425",
+      "scenario": "clarification",
+      "precision": 0.909113,
+      "recall": 0.884311,
+      "f1": 0.896541
+    },
+    {
+      "id": "stylist-0426",
+      "scenario": "clarification",
+      "precision": 0.938294,
+      "recall": 0.865292,
+      "f1": 0.900316
+    },
+    {
+      "id": "stylist-0427",
+      "scenario": "clarification",
+      "precision": 0.889021,
+      "recall": 0.872085,
+      "f1": 0.880472
+    },
+    {
+      "id": "stylist-0428",
+      "scenario": "clarification",
+      "precision": 0.898405,
+      "recall": 0.902818,
+      "f1": 0.900606
+    },
+    {
+      "id": "stylist-0429",
+      "scenario": "clarification",
+      "precision": 0.932699,
+      "recall": 0.864107,
+      "f1": 0.897094
+    },
+    {
+      "id": "stylist-0430",
+      "scenario": "clarification",
+      "precision": 0.897665,
+      "recall": 0.878306,
+      "f1": 0.88788
+    },
+    {
+      "id": "stylist-0431",
+      "scenario": "clarification",
+      "precision": 0.938405,
+      "recall": 0.901801,
+      "f1": 0.919739
+    },
+    {
+      "id": "stylist-0432",
+      "scenario": "clarification",
+      "precision": 0.924609,
+      "recall": 0.888283,
+      "f1": 0.906082
+    },
+    {
+      "id": "stylist-0433",
+      "scenario": "clarification",
+      "precision": 0.917959,
+      "recall": 0.903077,
+      "f1": 0.910457
+    },
+    {
+      "id": "stylist-0434",
+      "scenario": "clarification",
+      "precision": 0.906386,
+      "recall": 0.856401,
+      "f1": 0.880685
+    },
+    {
+      "id": "stylist-0435",
+      "scenario": "clarification",
+      "precision": 0.887447,
+      "recall": 0.865884,
+      "f1": 0.876533
+    },
+    {
+      "id": "stylist-0436",
+      "scenario": "clarification",
+      "precision": 0.906272,
+      "recall": 0.860802,
+      "f1": 0.882952
+    },
+    {
+      "id": "stylist-0437",
+      "scenario": "clarification",
+      "precision": 0.885919,
+      "recall": 0.857567,
+      "f1": 0.871513
+    },
+    {
+      "id": "stylist-0438",
+      "scenario": "clarification",
+      "precision": 0.871978,
+      "recall": 0.859304,
+      "f1": 0.865594
+    },
+    {
+      "id": "stylist-0439",
+      "scenario": "clarification",
+      "precision": 0.908162,
+      "recall": 0.869009,
+      "f1": 0.888155
+    },
+    {
+      "id": "stylist-0440",
+      "scenario": "clarification",
+      "precision": 0.890669,
+      "recall": 0.88535,
+      "f1": 0.888001
+    },
+    {
+      "id": "stylist-0441",
+      "scenario": "clarification",
+      "precision": 0.891495,
+      "recall": 0.857877,
+      "f1": 0.874363
+    },
+    {
+      "id": "stylist-0442",
+      "scenario": "clarification",
+      "precision": 0.87586,
+      "recall": 0.898349,
+      "f1": 0.886962
+    },
+    {
+      "id": "stylist-0443",
+      "scenario": "clarification",
+      "precision": 0.928402,
+      "recall": 0.896484,
+      "f1": 0.912164
+    },
+    {
+      "id": "stylist-0444",
+      "scenario": "clarification",
+      "precision": 0.883378,
+      "recall": 0.860148,
+      "f1": 0.871608
+    },
+    {
+      "id": "stylist-0445",
+      "scenario": "clarification",
+      "precision": 0.872247,
+      "recall": 0.873309,
+      "f1": 0.872778
+    },
+    {
+      "id": "stylist-0446",
+      "scenario": "clarification",
+      "precision": 0.882212,
+      "recall": 0.839165,
+      "f1": 0.86015
+    },
+    {
+      "id": "stylist-0447",
+      "scenario": "clarification",
+      "precision": 0.910558,
+      "recall": 0.912019,
+      "f1": 0.911288
+    },
+    {
+      "id": "stylist-0448",
+      "scenario": "clarification",
+      "precision": 0.888127,
+      "recall": 0.882949,
+      "f1": 0.885531
+    },
+    {
+      "id": "stylist-0449",
+      "scenario": "clarification",
+      "precision": 0.878579,
+      "recall": 0.856705,
+      "f1": 0.867504
+    },
+    {
+      "id": "stylist-0450",
+      "scenario": "clarification",
+      "precision": 0.891375,
+      "recall": 0.899329,
+      "f1": 0.895334
+    },
+    {
+      "id": "stylist-0451",
+      "scenario": "clarification",
+      "precision": 0.913311,
+      "recall": 0.901805,
+      "f1": 0.907521
+    },
+    {
+      "id": "stylist-0452",
+      "scenario": "clarification",
+      "precision": 0.890307,
+      "recall": 0.887042,
+      "f1": 0.888672
+    },
+    {
+      "id": "stylist-0453",
+      "scenario": "clarification",
+      "precision": 0.903069,
+      "recall": 0.897753,
+      "f1": 0.900403
+    },
+    {
+      "id": "stylist-0454",
+      "scenario": "clarification",
+      "precision": 0.891211,
+      "recall": 0.847616,
+      "f1": 0.868867
+    },
+    {
+      "id": "stylist-0455",
+      "scenario": "clarification",
+      "precision": 0.890039,
+      "recall": 0.852602,
+      "f1": 0.870919
+    },
+    {
+      "id": "stylist-0456",
+      "scenario": "clarification",
+      "precision": 0.910358,
+      "recall": 0.87694,
+      "f1": 0.893337
+    },
+    {
+      "id": "stylist-0457",
+      "scenario": "clarification",
+      "precision": 0.909182,
+      "recall": 0.847777,
+      "f1": 0.877406
+    },
+    {
+      "id": "stylist-0458",
+      "scenario": "clarification",
+      "precision": 0.908255,
+      "recall": 0.859704,
+      "f1": 0.883313
+    },
+    {
+      "id": "stylist-0459",
+      "scenario": "clarification",
+      "precision": 0.904587,
+      "recall": 0.893628,
+      "f1": 0.899074
+    },
+    {
+      "id": "stylist-0460",
+      "scenario": "clarification",
+      "precision": 0.883609,
+      "recall": 0.902736,
+      "f1": 0.89307
+    },
+    {
+      "id": "stylist-0461",
+      "scenario": "clarification",
+      "precision": 0.903618,
+      "recall": 0.888781,
+      "f1": 0.896138
+    },
+    {
+      "id": "stylist-0462",
+      "scenario": "clarification",
+      "precision": 0.891415,
+      "recall": 0.888775,
+      "f1": 0.890093
+    },
+    {
+      "id": "stylist-0463",
+      "scenario": "clarification",
+      "precision": 0.903241,
+      "recall": 0.882244,
+      "f1": 0.892619
+    },
+    {
+      "id": "stylist-0464",
+      "scenario": "clarification",
+      "precision": 0.912035,
+      "recall": 0.868546,
+      "f1": 0.889759
+    },
+    {
+      "id": "stylist-0465",
+      "scenario": "clarification",
+      "precision": 0.901095,
+      "recall": 0.884236,
+      "f1": 0.892586
+    },
+    {
+      "id": "stylist-0466",
+      "scenario": "clarification",
+      "precision": 0.892645,
+      "recall": 0.867798,
+      "f1": 0.880046
+    },
+    {
+      "id": "stylist-0467",
+      "scenario": "clarification",
+      "precision": 0.902852,
+      "recall": 0.858575,
+      "f1": 0.880157
+    },
+    {
+      "id": "stylist-0468",
+      "scenario": "clarification",
+      "precision": 0.903508,
+      "recall": 0.877675,
+      "f1": 0.890404
+    },
+    {
+      "id": "stylist-0469",
+      "scenario": "clarification",
+      "precision": 0.894761,
+      "recall": 0.865772,
+      "f1": 0.880028
+    },
+    {
+      "id": "stylist-0470",
+      "scenario": "clarification",
+      "precision": 0.889131,
+      "recall": 0.901609,
+      "f1": 0.895326
+    },
+    {
+      "id": "stylist-0471",
+      "scenario": "clarification",
+      "precision": 0.881133,
+      "recall": 0.900469,
+      "f1": 0.890696
+    },
+    {
+      "id": "stylist-0472",
+      "scenario": "clarification",
+      "precision": 0.902343,
+      "recall": 0.887552,
+      "f1": 0.894887
+    },
+    {
+      "id": "stylist-0473",
+      "scenario": "clarification",
+      "precision": 0.874011,
+      "recall": 0.874541,
+      "f1": 0.874276
+    },
+    {
+      "id": "stylist-0474",
+      "scenario": "clarification",
+      "precision": 0.877325,
+      "recall": 0.853472,
+      "f1": 0.865234
+    },
+    {
+      "id": "stylist-0475",
+      "scenario": "clarification",
+      "precision": 0.881913,
+      "recall": 0.857554,
+      "f1": 0.869563
+    },
+    {
+      "id": "stylist-0476",
+      "scenario": "clarification",
+      "precision": 0.871575,
+      "recall": 0.851834,
+      "f1": 0.861592
+    },
+    {
+      "id": "stylist-0477",
+      "scenario": "clarification",
+      "precision": 0.912441,
+      "recall": 0.882361,
+      "f1": 0.897149
+    },
+    {
+      "id": "stylist-0478",
+      "scenario": "clarification",
+      "precision": 0.909036,
+      "recall": 0.877345,
+      "f1": 0.892909
+    },
+    {
+      "id": "stylist-0479",
+      "scenario": "clarification",
+      "precision": 0.908631,
+      "recall": 0.881639,
+      "f1": 0.894932
+    },
+    {
+      "id": "stylist-0480",
+      "scenario": "clarification",
+      "precision": 0.901937,
+      "recall": 0.895422,
+      "f1": 0.898668
+    },
+    {
+      "id": "stylist-0481",
+      "scenario": "clarification",
+      "precision": 0.908712,
+      "recall": 0.890475,
+      "f1": 0.899501
+    },
+    {
+      "id": "stylist-0482",
+      "scenario": "clarification",
+      "precision": 0.881718,
+      "recall": 0.880037,
+      "f1": 0.880877
+    },
+    {
+      "id": "stylist-0483",
+      "scenario": "clarification",
+      "precision": 0.918454,
+      "recall": 0.892451,
+      "f1": 0.905266
+    },
+    {
+      "id": "stylist-0484",
+      "scenario": "clarification",
+      "precision": 0.896036,
+      "recall": 0.861498,
+      "f1": 0.878428
+    },
+    {
+      "id": "stylist-0485",
+      "scenario": "clarification",
+      "precision": 0.910044,
+      "recall": 0.870923,
+      "f1": 0.890054
+    },
+    {
+      "id": "stylist-0486",
+      "scenario": "clarification",
+      "precision": 0.916027,
+      "recall": 0.863743,
+      "f1": 0.889117
+    },
+    {
+      "id": "stylist-0487",
+      "scenario": "clarification",
+      "precision": 0.895933,
+      "recall": 0.881212,
+      "f1": 0.888512
+    },
+    {
+      "id": "stylist-0488",
+      "scenario": "clarification",
+      "precision": 0.891931,
+      "recall": 0.900872,
+      "f1": 0.896379
+    },
+    {
+      "id": "stylist-0489",
+      "scenario": "clarification",
+      "precision": 0.922587,
+      "recall": 0.881975,
+      "f1": 0.901824
+    },
+    {
+      "id": "stylist-0490",
+      "scenario": "clarification",
+      "precision": 0.894643,
+      "recall": 0.895993,
+      "f1": 0.895317
+    },
+    {
+      "id": "stylist-0491",
+      "scenario": "clarification",
+      "precision": 0.891518,
+      "recall": 0.895561,
+      "f1": 0.893535
+    },
+    {
+      "id": "stylist-0492",
+      "scenario": "clarification",
+      "precision": 0.887083,
+      "recall": 0.866078,
+      "f1": 0.876455
+    },
+    {
+      "id": "stylist-0493",
+      "scenario": "clarification",
+      "precision": 0.938236,
+      "recall": 0.884992,
+      "f1": 0.910836
+    },
+    {
+      "id": "stylist-0494",
+      "scenario": "clarification",
+      "precision": 0.921107,
+      "recall": 0.867697,
+      "f1": 0.893605
+    },
+    {
+      "id": "stylist-0495",
+      "scenario": "clarification",
+      "precision": 0.889832,
+      "recall": 0.883402,
+      "f1": 0.886606
+    },
+    {
+      "id": "stylist-0496",
+      "scenario": "clarification",
+      "precision": 0.889089,
+      "recall": 0.882251,
+      "f1": 0.885657
+    },
+    {
+      "id": "stylist-0497",
+      "scenario": "clarification",
+      "precision": 0.894464,
+      "recall": 0.849173,
+      "f1": 0.87123
+    },
+    {
+      "id": "stylist-0498",
+      "scenario": "clarification",
+      "precision": 0.888778,
+      "recall": 0.867201,
+      "f1": 0.877857
+    },
+    {
+      "id": "stylist-0499",
+      "scenario": "clarification",
+      "precision": 0.879589,
+      "recall": 0.875686,
+      "f1": 0.877633
+    },
+    {
+      "id": "stylist-0500",
+      "scenario": "clarification",
+      "precision": 0.898955,
+      "recall": 0.92206,
+      "f1": 0.910361
+    }
+  ]
+}

@@ -27,9 +27,14 @@ export default function ShopPage({ favorites, toggleFavorite }) {
     () =>
       products
         .filter((product) => {
+          const productStyles = Array.isArray(product.styles)
+            ? product.styles
+            : product.style
+              ? [product.style]
+              : [];
           const matchesQuery =
             !query ||
-            `${product.name} ${product.category} ${product.style || ''} ${product.partner}`
+            `${product.name} ${product.category} ${productStyles.join(" ")} ${product.partner}`
               .toLocaleLowerCase("vi")
               .includes(query);
           const matchesCategory =
@@ -37,7 +42,7 @@ export default function ShopPage({ favorites, toggleFavorite }) {
             product.category === filters.category;
           const matchesStyle =
             filters.styles.length === 0 ||
-            filters.styles.includes(product.style);
+            filters.styles.some((style) => productStyles.includes(style));
           const matchesColor =
             !filters.color || filters.color === product.color;
           return (
@@ -112,9 +117,13 @@ export default function ShopPage({ favorites, toggleFavorite }) {
             </label>
           </div>
           {loading ? (
-            <p className="store-products-message" role="status">Đang tải sản phẩm...</p>
+            <p className="store-products-message" role="status">
+              Đang tải sản phẩm...
+            </p>
           ) : error ? (
-            <p className="store-products-message is-error" role="alert">{error}</p>
+            <p className="store-products-message is-error" role="alert">
+              {error}
+            </p>
           ) : visibleProducts.length > 0 ? (
             <div className="product-grid shop-product-grid">
               {visibleProducts.map((product) => (
@@ -130,7 +139,11 @@ export default function ShopPage({ favorites, toggleFavorite }) {
             <div className="shop-empty">
               <span>☁</span>
               <h2>Chưa tìm thấy món đồ phù hợp</h2>
-              <p>{products.length ? 'Hãy thử nới rộng bộ lọc hoặc tìm một phong cách khác nhé.' : 'Cửa hàng chưa có sản phẩm đang bán.'}</p>
+              <p>
+                {products.length
+                  ? "Hãy thử nới rộng bộ lọc hoặc tìm một phong cách khác nhé."
+                  : "Cửa hàng chưa có sản phẩm đang bán."}
+              </p>
               <button
                 type="button"
                 className="button button-outline"

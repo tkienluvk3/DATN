@@ -23,35 +23,51 @@ router.get('/dashboard', async (req, res) => {
             SELECT
                 (SELECT COUNT(*) FROM products) AS products,
                 (SELECT COUNT(*) FROM products WHERE status = 'active') AS active_products,
-                (SELECT COUNT(*) FROM categories WHERE status = 'active') AS categories,
                 (SELECT COUNT(*) FROM users WHERE role = 'customer') AS customers,
-                (SELECT COUNT(*) FROM orders WHERE created_at >= CURRENT_DATE) AS orders_today,
-                (SELECT COALESCE(SUM(total_amount), 0) FROM orders
-                    WHERE order_status NOT IN ('cancelled', 'returned')
-                    AND created_at >= DATE_FORMAT(CURRENT_DATE, '%Y-%m-01')) AS monthly_revenue,
-                (SELECT COUNT(*) FROM affiliate_partners WHERE status = 'active') AS affiliates,
                 (SELECT COUNT(*) FROM recommendation_logs
-                    WHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) AS recommendations_30d
+                    WHERE created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) AS recommendations_30d,
+                (SELECT COUNT(*) FROM recommendation_logs
+                    WHERE created_at >= CURRENT_DATE) AS recommendations_today,
+                (SELECT COUNT(*) FROM product_affiliate_clicks
+                    WHERE clicked_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) AS affiliate_clicks_30d,
+                (SELECT COUNT(*) FROM product_affiliate_clicks
+                    WHERE clicked_at >= CURRENT_DATE) AS affiliate_clicks_today,
+                (SELECT COUNT(*) FROM products
+                    WHERE status = 'active' AND TRIM(COALESCE(affiliate_url, '')) = '') AS products_missing_affiliate,
+                (SELECT enabled FROM ai_recommendation_settings WHERE id = 1) AS ai_enabled,
+                (SELECT provider FROM ai_recommendation_settings WHERE id = 1) AS ai_provider,
+                (SELECT model FROM ai_recommendation_settings WHERE id = 1) AS ai_model
         `);
-        const [recentOrders] = await pool.query(`
-            SELECT id, order_code, receiver_name, total_amount, order_status, created_at
-            FROM orders ORDER BY created_at DESC LIMIT 6
+        const [activity] = await pool.query(`
+            SELECT day,
+                SUM(recommendations) AS recommendations,
+                SUM(affiliate_clicks) AS affiliate_clicks
+            FROM (
+                SELECT DATE(created_at) AS day, COUNT(*) AS recommendations, 0 AS affiliate_clicks
+                FROM recommendation_logs
+                WHERE created_at >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY)
+                GROUP BY DATE(created_at)
+                UNION ALL
+                SELECT DATE(clicked_at) AS day, 0 AS recommendations, COUNT(*) AS affiliate_clicks
+                FROM product_affiliate_clicks
+                WHERE clicked_at >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY)
+                GROUP BY DATE(clicked_at)
+            ) AS daily_activity
+            GROUP BY day
+            ORDER BY day
         `);
-        const [lowStock] = await pool.query(`
-            SELECT p.id, p.name, COALESCE(SUM(v.stock_quantity), 0) AS stock_quantity
-            FROM products p LEFT JOIN product_variants v ON v.product_id = p.id AND v.status = 'active'
-            WHERE p.status = 'active' GROUP BY p.id, p.name
-            HAVING stock_quantity <= 5 ORDER BY stock_quantity, p.name LIMIT 6
-        `);
-        const [sales] = await pool.query(`
-            SELECT DATE(created_at) AS day, COALESCE(SUM(total_amount), 0) AS revenue,
-                COUNT(*) AS orders_count
-            FROM orders WHERE created_at >= DATE_SUB(CURRENT_DATE, INTERVAL 6 DAY)
-                AND order_status NOT IN ('cancelled', 'returned')
-            GROUP BY DATE(created_at) ORDER BY day
+        const [topAffiliateProducts] = await pool.query(`
+            SELECT p.id, p.name, COUNT(c.id) AS click_count,
+                MAX(c.clicked_at) AS last_clicked_at
+            FROM product_affiliate_clicks c
+            JOIN products p ON p.id = c.product_id AND p.status = 'active'
+            WHERE c.clicked_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+            GROUP BY p.id, p.name
+            ORDER BY click_count DESC, last_clicked_at DESC
+            LIMIT 5
         `);
 
-        res.json({ commerce, recentOrders, lowStock, sales });
+        res.json({ commerce, activity, topAffiliateProducts });
     } catch (error) {
         console.error('Lỗi tải dashboard:', error.message);
         res.status(500).json({ message: 'Không thể tải dashboard.' });
@@ -222,6 +238,25 @@ router.get('/affiliates', async (req, res) => {
     } catch (error) {
         console.error('Lỗi tải affiliate:', error.message);
         res.status(500).json({ message: 'Không thể tải đối tác affiliate.' });
+    }
+});
+
+router.get('/affiliate-product-clicks', async (req, res) => {
+    try {
+        const [products] = await pool.query(`
+            SELECT p.id, p.name, p.slug, p.affiliate_url,
+                COUNT(c.id) AS click_count,
+                MAX(c.clicked_at) AS last_clicked_at
+            FROM products p
+            LEFT JOIN product_affiliate_clicks c ON c.product_id = p.id
+            WHERE p.affiliate_url IS NOT NULL AND p.affiliate_url <> ''
+            GROUP BY p.id, p.name, p.slug, p.affiliate_url
+            ORDER BY click_count DESC, p.name
+        `);
+        res.json(products);
+    } catch (error) {
+        console.error('Lỗi tải lượt click affiliate sản phẩm:', error.message);
+        res.status(500).json({ message: 'Không thể tải thống kê click sản phẩm.' });
     }
 });
 

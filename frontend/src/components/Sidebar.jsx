@@ -8,7 +8,9 @@ const colors = [
 
 export default function Sidebar({ filters, onChange, onReset, products }) {
   const categories = ['Tất cả', ...new Set(products.map((product) => product.category).filter(Boolean))]
-  const styles = [...new Set(products.map((product) => product.style).filter(Boolean))]
+  const styles = [...new Set(products.flatMap((product) => (
+    Array.isArray(product.styles) ? product.styles : [product.style]
+  )).filter(Boolean))]
   const availableColors = colors.filter(({ value }) => products.some((product) => product.color === value))
 
   function update(field, value) {

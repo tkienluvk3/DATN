@@ -14,20 +14,17 @@ const categories = [
   {
     name: "Tối giản",
     subtitle: "Ít hơn, đúng hơn",
-    image:
-      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85",
+    image: "/images/style-minimal.webp",
   },
   {
     name: "Thanh lịch",
     subtitle: "Nhẹ nhàng nổi bật",
-    image:
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85",
+    image: "/images/style-elegant.webp",
   },
   {
     name: "Năng động",
     subtitle: "Thoải mái mỗi ngày",
-    image:
-      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85",
+    image: "/images/style-active.webp",
   },
 ];
 
@@ -165,19 +162,30 @@ export default function HomePage({ favorites, toggleFavorite, notify }) {
             Xem tất cả <Icon name="arrow" size={17} />
           </Link>
         </div>
-        {loading ? <p className="store-products-message" role="status">Đang tải sản phẩm...</p> :
-          error ? <p className="store-products-message is-error" role="alert">{error}</p> :
-            products.length === 0 ? <p className="store-products-message">Cửa hàng chưa có sản phẩm đang bán.</p> :
-              <div className="product-grid home-product-grid">
-                {products.slice(0, 4).map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    isFavorite={favorites.includes(product.id)}
-                    onToggleFavorite={toggleFavorite}
-                  />
-                ))}
-              </div>}
+        {loading ? (
+          <p className="store-products-message" role="status">
+            Đang tải sản phẩm...
+          </p>
+        ) : error ? (
+          <p className="store-products-message is-error" role="alert">
+            {error}
+          </p>
+        ) : products.length === 0 ? (
+          <p className="store-products-message">
+            Cửa hàng chưa có sản phẩm đang bán.
+          </p>
+        ) : (
+          <div className="product-grid home-product-grid">
+            {products.slice(0, 4).map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                isFavorite={favorites.includes(product.id)}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          </div>
+        )}
         <Link className="button button-outline collection-more" to="/kham-pha">
           Khám phá tất cả sản phẩm <Icon name="arrow" size={18} />
         </Link>

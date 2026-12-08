@@ -7,6 +7,7 @@ export default function AdminSidebar() {
 		{ to: '/admin/products', label: 'Sản phẩm', icon: 'package' },
 		{ to: '/admin/categories', label: 'Danh mục', icon: 'package' },
 		{ to: '/admin/styles', label: 'Phong cách', icon: 'sparkle' },
+		{ to: '/admin/creators', label: 'Creator Stylist', icon: 'user' },
 		{ to: '/admin/users', label: 'Người dùng', icon: 'user' },
 		{ to: '/admin/ai', label: 'Gợi ý AI', icon: 'sparkle' },
 		{ to: '/admin/affiliates', label: 'Affiliate', icon: 'heart' },

@@ -6,6 +6,7 @@ import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx'
 import AdminLoginPage from './pages/admin/AdminLoginPage.jsx'
 import AdminOperationsPage from './pages/admin/AdminOperationsPage.jsx'
 import ProductsAdminPage from './pages/admin/ProductsAdminPage.jsx'
+import StylistCreatorsAdminPage from './pages/admin/StylistCreatorsAdminPage.jsx'
 import HomePage from './pages/store/HomePage.jsx'
 import CustomerAccountPage from './pages/store/CustomerAccountPage.jsx'
 import CustomerLoginPage from './pages/store/CustomerLoginPage.jsx'
@@ -46,6 +47,7 @@ function AppContent() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboardPage />} />
           <Route path="products" element={<ProductsAdminPage />} />
+          <Route path="creators" element={<StylistCreatorsAdminPage />} />
           <Route path="categories" element={<AdminOperationsPage section="categories" />} />
           <Route path="styles" element={<AdminOperationsPage section="styles" />} />
           <Route path="users" element={<AdminOperationsPage section="users" />} />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import StylistCreatorLooks from './StylistCreatorLooks.jsx'
 import { API_URL } from '../utils/adminApi.js'
 
 export default function StylistWidget() {
@@ -27,7 +28,8 @@ export default function StylistWidget() {
 
     setError('')
     setInput('')
-    setMessages((current) => [...current, { id: `user-${Date.now()}`, role: 'user', text: message }])
+    const pendingId = `user-${Date.now()}`
+    setMessages((current) => [...current, { id: pendingId, role: 'user', text: message }])
     setLoading(true)
     try {
       const response = await fetch(`${API_URL}/api/customer/stylist/guest-chat`, {
@@ -44,9 +46,11 @@ export default function StylistWidget() {
       if (!response.ok) throw new Error(result.message || 'Không thể kết nối với MÂY Stylist.')
       setMessages((current) => [
         ...current,
-        { id: `assistant-${Date.now()}`, role: 'assistant', text: result.reply, products: result.products || [] },
+        { id: `assistant-${Date.now()}`, role: 'assistant', text: result.reply, products: result.products || [], creatorLooks: result.creatorLooks },
       ])
     } catch (requestError) {
+      setMessages((current) => current.filter((entry) => entry.id !== pendingId))
+      setInput((current) => current || message)
       setError(requestError.message)
     } finally {
       setLoading(false)
@@ -76,11 +80,17 @@ export default function StylistWidget() {
                     {message.products.map((product) => (
                       <Link to={`/san-pham/${product.id}`} key={product.id} onClick={() => setOpen(false)}>
                         {product.image && <img src={product.image} alt="" />}
-                        <span><strong>{product.name}</strong><small>{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(product.price)}</small></span>
+                        <span>
+                          <strong>{product.name}</strong>
+                          <small>{[product.garment || product.category, product.audience, ...(product.styles || [])].filter(Boolean).join(' · ')}</small>
+                          {product.alternativeFor?.length > 0 && <small>Gợi ý gần nhất · Khác tiêu chí {product.alternativeFor.join(', ')}</small>}
+                          <small>{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(product.price)}</small>
+                        </span>
                       </Link>
                     ))}
                   </div>
                 )}
+                <StylistCreatorLooks creatorLooks={message.creatorLooks} />
               </article>
             ))}
             {loading && <p className="stylist-widget-thinking" role="status">MÂY đang tìm gợi ý phù hợp...</p>}
